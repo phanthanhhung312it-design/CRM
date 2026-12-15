@@ -12,10 +12,10 @@ Mở `index.html` trong trình duyệt. Từ trang tổng quan, chọn **Mở te
 ## Live Demo
 
 - [Mở trang Sitemap CRM](https://phanthanhhung312it-design.github.io/CRM/)
-- [Mở template C04-03 · Phê duyệt Báo giá & Chiết khấu](https://phanthanhhung312it-design.github.io/CRM/1CRM%20%C2%B7%20C04-03%20Ph%C3%AA%20duy%E1%BB%87t%20B%C3%A1o%20gi%C3%A1%20%26%20Chi%E1%BA%BFt%20kh%E1%BA%A5u.html)
+- [Mở template C04-03 · Phê duyệt Báo giá & Chiết khấu](https://phanthanhhung312it-design.github.io/CRM/c04-03.html)
 
 
 ## Tệp chính
 
 - `index.html` — sitemap, vai trò và ma trận phân quyền.
-- `1CRM · C04-03 Phê duyệt Báo giá & Chiết khấu.html` — template trang phê duyệt.
+- `c04-03.html` — template trang phê duyệt.
