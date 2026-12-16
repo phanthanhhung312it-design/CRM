@@ -335,6 +335,7 @@
   function init() {
     var app = document.getElementById("crm-app");
     if (!app) return;
+    app.classList.add("crm-app");
     var pageCode = app.dataset.page;
     var page = pages[pageCode];
     if (!page && pageCode !== "C07" && pageCode !== "C00" && pageCode !== "C10") {
