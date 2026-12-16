@@ -107,25 +107,25 @@
   };
 
   var navigation = [
-    ["C00", "Dashboard", "c00-dashboard.html"],
-    ["C01", "Lead", "c01-leads.html"],
-    ["C02", "Khách hàng", "c02-customers.html"],
-    ["C03", "Cơ hội · Pipeline", "c03-pipeline.html"],
-    ["C04-03", "Phê duyệt Báo giá", "c04-03.html"],
-    ["C05", "Ticket hỗ trợ", "c05-support.html"],
-    ["C06", "Marketing", "c06-marketing.html"],
-    ["C07", "KPI Doanh số", "c07-reports.html"],
-    ["C08", "Mục tiêu OKR", "c08-okr.html"],
-    ["C09", "Tích hợp & Kết nối", "c09-integrations.html"],
-    ["C10", "Cài đặt & RBAC", "c10-settings.html"]
+    ["C00-02", "Dashboard", "c00-dashboard.html", "C00 · NỀN TẢNG"],
+    ["C01", "Lead", "c01-leads.html", "BÁN HÀNG & KHÁCH HÀNG"],
+    ["C02", "Khách hàng", "c02-customers.html", "BÁN HÀNG & KHÁCH HÀNG"],
+    ["C03", "Cơ hội · Pipeline", "c03-pipeline.html", "BÁN HÀNG & KHÁCH HÀNG"],
+    ["C04-03", "Báo giá & Phê duyệt", "c04-03.html", "BÁN HÀNG & KHÁCH HÀNG"],
+    ["C05", "Ticket hỗ trợ", "c05-support.html", "CHĂM SÓC & MARKETING"],
+    ["C06", "Marketing", "c06-marketing.html", "CHĂM SÓC & MARKETING"],
+    ["C07", "KPI Doanh số", "c07-reports.html", "QUẢN TRỊ & HIỆU SUẤT"],
+    ["C08", "Mục tiêu OKR", "c08-okr.html", "QUẢN TRỊ & HIỆU SUẤT"],
+    ["C09", "Tích hợp & Kết nối", "c09-integrations.html", "QUẢN TRỊ & HIỆU SUẤT"],
+    ["C10", "Cài đặt & RBAC", "c10-settings.html", "QUẢN TRỊ & HIỆU SUẤT"]
   ];
 
   var styles = `
     :root{--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#dce4ef;--primary:#1d6fd8;--soft:#e8f1fd;--navy:#0f1b33;--green:#087a55;--green-soft:#e6f7ef;--amber:#9a6700;--amber-soft:#fff4d6;--red:#b42318;--red-soft:#feeceb}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
-    .crm-app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.crm-side{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px;background:var(--navy);color:#edf3ff}
-    .crm-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;border-bottom:1px solid #ffffff22}.crm-logo{display:grid;width:42px;height:42px;place-items:center;border-radius:11px;background:var(--primary);font-weight:800}.crm-brand strong{display:block;font-size:16px}.crm-brand small{color:#aebdd4}
-    .crm-group{margin:20px 8px 7px;color:#8798b5;font-size:11px;font-weight:700;letter-spacing:.08em}.crm-nav{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:9px;color:#dce6f7;text-decoration:none}.crm-nav:hover{background:#ffffff16}.crm-nav.active{background:var(--primary);color:#fff;font-weight:700}.crm-nav code{color:#91a6c7;font:11px ui-monospace,Consolas,monospace}.crm-nav.active code{color:#dceaff}
+    .crm-app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.crm-side{position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px;background:var(--navy);color:#edf3ff}
+    .crm-brand{display:flex;align-items:center;gap:12px;padding:0 8px 16px;border-bottom:1px solid #ffffff22}.crm-logo{display:grid;width:44px;height:44px;place-items:center;border-radius:10px;background:var(--primary);font-weight:800}.crm-brand strong{display:block;font-size:17px}.crm-brand small{color:#aebdd4}
+    .crm-group{margin:18px 8px 6px;color:#8fa0bd;font-size:12px;font-weight:600;letter-spacing:.08em}.crm-nav{display:flex;gap:8px;align-items:center;padding:10px;border-radius:10px;color:#dbe4f3;text-decoration:none}.crm-nav:hover{background:#ffffff16}.crm-nav.active{background:var(--primary);color:#fff;font-weight:700}.crm-nav code{color:#8fa0bd;font:11px ui-monospace,Consolas,monospace}.crm-nav.active code{color:#d6e6ff}
     .crm-main{min-width:0}.crm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 26px;background:var(--card);border-bottom:1px solid var(--line)}.crm-crumb{color:var(--muted)}.crm-crumb b{color:var(--text)}.crm-role{padding:7px 10px;border:1px solid #b9d4f7;border-radius:9px;background:var(--soft);color:var(--primary);font:600 13px inherit}
     .crm-content{padding:24px 26px}.crm-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.crm-heading h1{margin:0 0 5px;font-size:25px}.crm-heading p{margin:0;color:var(--muted)}.crm-code{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:6px;background:var(--navy);color:white;font:700 12px ui-monospace,Consolas,monospace;vertical-align:middle}
     .crm-btn{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:600 13px inherit;cursor:pointer;white-space:nowrap}.crm-btn.primary{border-color:var(--primary);background:var(--primary);color:white}.crm-btn:hover{filter:brightness(.97)}
@@ -343,12 +343,18 @@
       return;
     }
     document.title = "1CRM · " + (page ? page.title : pageCode === "C00" ? "Dashboard" : pageCode === "C10" ? "Cài đặt & RBAC" : "KPI Doanh số");
-    var nav = navigation.map(function (item) {
-      var active = item[0] === pageCode ? " active" : "";
-      return '<a class="crm-nav' + active + '" href="' + item[2] + '"><code>' + item[0] + "</code>" + item[1] + "</a>";
-    }).join("");
+    var nav = "";
+    var activeGroup = "";
+    navigation.forEach(function (item) {
+      if (item[3] !== activeGroup) {
+        activeGroup = item[3];
+        nav += '<div class="crm-group">' + activeGroup + "</div>";
+      }
+      var active = item[0] === pageCode || (pageCode === "C00" && item[0] === "C00-02") ? " active" : "";
+      nav += '<a class="crm-nav' + active + '" href="' + item[2] + '"><code>' + item[0] + "</code>" + item[1] + "</a>";
+    });
     var currentTitle = page ? esc(page.title) : pageCode === "C00" ? "Dashboard" : pageCode === "C10" ? "Cài đặt & RBAC" : "KPI Doanh số";
-    app.innerHTML = '<aside class="crm-side"><div class="crm-brand"><div class="crm-logo">1C</div><div><strong>1Office · 1CRM</strong><small>Workspace kinh doanh</small></div></div><div class="crm-group">TỔNG QUAN</div><a class="crm-nav" href="index.html"><code>00</code>Sitemap & phân quyền</a><div class="crm-group">MODULE CRM</div>' + nav + '</aside><main class="crm-main"><header class="crm-top"><div class="crm-crumb"><a href="index.html">1CRM</a> / <b>' + currentTitle + '</b></div><label class="crm-crumb">Vai trò: <select class="crm-role" aria-label="Vai trò"><option>SALE · Cá nhân</option><option selected>MGR · Nhóm kinh doanh</option><option>DIR · Toàn công ty</option></select></label></header><div class="crm-content" id="crm-content"></div></main>';
+    app.innerHTML = '<aside class="crm-side"><div class="crm-brand"><div class="crm-logo">1C</div><div><strong>1Office · 1CRM</strong><small>Workspace kinh doanh</small></div></div>' + nav + '</aside><main class="crm-main"><header class="crm-top"><div class="crm-crumb"><a href="index.html">1CRM</a> / <b>' + currentTitle + '</b></div><label class="crm-crumb">Vai trò: <select class="crm-role" aria-label="Vai trò"><option>SALE · Cá nhân</option><option selected>MGR · Nhóm kinh doanh</option><option>DIR · Toàn công ty</option></select></label></header><div class="crm-content" id="crm-content"></div></main>';
     var style = document.createElement("style");
     style.textContent = styles;
     document.head.appendChild(style);
