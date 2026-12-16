@@ -116,16 +116,18 @@
     ["C06", "Marketing", "c06-marketing.html", "CHĂM SÓC & MARKETING"],
     ["C07", "KPI Doanh số", "c07-reports.html", "QUẢN TRỊ & HIỆU SUẤT"],
     ["C08", "Mục tiêu OKR", "c08-okr.html", "QUẢN TRỊ & HIỆU SUẤT"],
-    ["C09", "Tích hợp & Kết nối", "c09-integrations.html", "QUẢN TRỊ & HIỆU SUẤT"],
+    ["C09", "Tích hợp", "c09-integrations.html", "QUẢN TRỊ & HIỆU SUẤT"],
     ["C10", "Cài đặt & RBAC", "c10-settings.html", "QUẢN TRỊ & HIỆU SUẤT"]
   ];
 
   var styles = `
     :root{--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#dce4ef;--primary:#1d6fd8;--soft:#e8f1fd;--navy:#0f1b33;--green:#087a55;--green-soft:#e6f7ef;--amber:#9a6700;--amber-soft:#fff4d6;--red:#b42318;--red-soft:#feeceb}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--primary:#3b82f6;--navy:#070d1a}}
+    :root[data-theme="dark"]{--primary:#3b82f6;--navy:#070d1a}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
-    .crm-app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.crm-side{position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px;background:var(--navy);color:#edf3ff}
-    .crm-brand{display:flex;align-items:center;gap:12px;padding:0 8px 16px;border-bottom:1px solid #ffffff22}.crm-logo{display:grid;width:44px;height:44px;place-items:center;border-radius:10px;background:var(--primary);font-weight:800}.crm-brand strong{display:block;font-size:17px}.crm-brand small{color:#aebdd4}
-    .crm-group{margin:18px 8px 6px;color:#8fa0bd;font-size:12px;font-weight:600;letter-spacing:.08em}.crm-nav{display:flex;gap:8px;align-items:center;padding:10px;border-radius:10px;color:#dbe4f3;text-decoration:none}.crm-nav:hover{background:#ffffff16}.crm-nav.active{background:var(--primary);color:#fff;font-weight:700}.crm-nav code{color:#8fa0bd;font:11px ui-monospace,Consolas,monospace}.crm-nav.active code{color:#d6e6ff}
+    .crm-app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.crm-side{min-height:100vh;padding:18px 14px;background:var(--navy);color:#e8ecf4;font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+    .crm-brand{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:12px;border-bottom:1px solid #ffffff22}.crm-logo{display:grid;width:44px;height:44px;place-items:center;border-radius:10px;background:var(--primary);font-weight:800}.crm-brand strong{display:block;font-size:17px}.crm-brand small{color:#9fb0cc}
+    .crm-group{margin:18px 8px 6px;color:#8fa0bd;font-size:12px;font-weight:600;letter-spacing:.08em}.crm-nav{display:flex;gap:8px;align-items:center;padding:10px;border-radius:10px;color:#dbe4f3;text-decoration:none}.crm-nav:hover{background:#ffffff16}.crm-nav.active{background:var(--primary);color:#fff;font-weight:600}.crm-nav code{color:#8fa0bd;font:11px ui-monospace,Consolas,monospace}.crm-nav.active code{color:#d6e6ff}.crm-nav-badge{margin-left:auto;background:#ffffff40;border-radius:99px;padding:1px 9px;font-size:13px}
     .crm-main{min-width:0}.crm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 26px;background:var(--card);border-bottom:1px solid var(--line)}.crm-crumb{color:var(--muted)}.crm-crumb b{color:var(--text)}.crm-role{padding:7px 10px;border:1px solid #b9d4f7;border-radius:9px;background:var(--soft);color:var(--primary);font:600 13px inherit}
     .crm-content{padding:24px 26px}.crm-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.crm-heading h1{margin:0 0 5px;font-size:25px}.crm-heading p{margin:0;color:var(--muted)}.crm-code{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:6px;background:var(--navy);color:white;font:700 12px ui-monospace,Consolas,monospace;vertical-align:middle}
     .crm-btn{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:600 13px inherit;cursor:pointer;white-space:nowrap}.crm-btn.primary{border-color:var(--primary);background:var(--primary);color:white}.crm-btn:hover{filter:brightness(.97)}
@@ -351,10 +353,11 @@
         nav += '<div class="crm-group">' + activeGroup + "</div>";
       }
       var active = item[0] === pageCode || (pageCode === "C00" && item[0] === "C00-02") ? " active" : "";
-      nav += '<a class="crm-nav' + active + '" href="' + item[2] + '"><code>' + item[0] + "</code>" + item[1] + "</a>";
+      var badge = item[0] === "C04-03" ? '<span class="crm-nav-badge">2</span>' : "";
+      nav += '<a class="crm-nav' + active + '" href="' + item[2] + '"><code>' + item[0] + "</code> " + item[1] + (badge ? " " + badge : "") + "</a>";
     });
     var currentTitle = page ? esc(page.title) : pageCode === "C00" ? "Dashboard" : pageCode === "C10" ? "Cài đặt & RBAC" : "KPI Doanh số";
-    app.innerHTML = '<aside class="crm-side"><div class="crm-brand"><div class="crm-logo">1C</div><div><strong>1Office · 1CRM</strong><small>Workspace kinh doanh</small></div></div>' + nav + '</aside><main class="crm-main"><header class="crm-top"><div class="crm-crumb"><a href="index.html">1CRM</a> / <b>' + currentTitle + '</b></div><label class="crm-crumb">Vai trò: <select class="crm-role" aria-label="Vai trò"><option>SALE · Cá nhân</option><option selected>MGR · Nhóm kinh doanh</option><option>DIR · Toàn công ty</option></select></label></header><div class="crm-content" id="crm-content"></div></main>';
+    app.innerHTML = '<aside class="crm-side"><div class="crm-brand"><div class="crm-logo">1C</div><div><strong>1Office · 1CRM</strong><small>Template Chuẩn C04-03</small></div></div>' + nav + '</aside><main class="crm-main"><header class="crm-top"><div class="crm-crumb"><a href="index.html">1CRM</a> / <b>' + currentTitle + '</b></div><label class="crm-crumb">Vai trò: <select class="crm-role" aria-label="Vai trò"><option>SALE · Cá nhân</option><option selected>MGR · Nhóm kinh doanh</option><option>DIR · Toàn công ty</option></select></label></header><div class="crm-content" id="crm-content"></div></main>';
     var style = document.createElement("style");
     style.textContent = styles;
     document.head.appendChild(style);
