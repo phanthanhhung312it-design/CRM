@@ -137,8 +137,9 @@
     .crm-section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.crm-section-title h2{margin:0;font-size:17px}.crm-section-title span{color:var(--muted);font-size:13px}.crm-reports{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:16px}.crm-report-card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.crm-report-card h3{margin:0 0 14px;font-size:15px}.crm-bars{display:flex;align-items:flex-end;gap:14px;height:180px;padding:12px 5px 0;border-bottom:1px solid var(--line)}.crm-bar-col{display:flex;flex:1;height:100%;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;color:var(--muted);font-size:11px}.crm-bar{width:min(34px,70%);min-height:8px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#4a91e8,#1d6fd8)}.crm-funnel{display:grid;gap:10px}.crm-funnel-row{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.crm-funnel-track{height:8px;margin-top:5px;border-radius:99px;background:#edf1f7;overflow:hidden}.crm-funnel-fill{height:100%;border-radius:inherit;background:var(--primary)}.crm-report-list{display:grid;gap:12px}.crm-report-item{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}.crm-report-item:last-child{padding:0;border:0}.crm-report-item small{display:block;color:var(--muted)}
     .crm-progress{display:flex;align-items:center;gap:8px;min-width:110px}.crm-progress-track{height:7px;flex:1;border-radius:99px;background:#edf1f7;overflow:hidden}.crm-progress-fill{height:100%;border-radius:inherit;background:var(--primary)}.crm-progress strong{font-size:12px}
     .crm-role-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.crm-role-card{padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.crm-role-card strong{display:block;margin-bottom:4px}.crm-role-card small{color:var(--muted)}.crm-permission{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700;white-space:nowrap}.crm-permission.team{background:var(--amber-soft);color:var(--amber)}.crm-permission.own{background:var(--soft);color:var(--primary)}.crm-permission.none{background:#f1f3f6;color:var(--muted)}
+    .crm-approval-heading-actions{display:flex;flex-wrap:wrap;gap:8px}.crm-approval-table{min-width:860px}.crm-approval-table .crm-owner small{display:block;color:var(--muted);font-size:12px}.crm-approval-avatar{width:40px;height:40px;font-size:13px}.crm-approval-actions{display:flex;gap:8px;white-space:nowrap}.crm-approval-action{padding:6px 12px;border:0;border-radius:8px;font:600 13px inherit;cursor:pointer}.crm-approval-action.approve{background:var(--green-soft);color:var(--green)}.crm-approval-action.reject{background:var(--red-soft);color:var(--red)}.crm-approval-view{color:var(--muted);font-size:13px}.crm-approval-empty{padding:28px;text-align:center;color:var(--muted)}
     @media(max-width:1000px){.crm-app{grid-template-columns:1fr}.crm-side{display:none}.crm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-role-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-content{padding:18px}.crm-reports{grid-template-columns:1fr}}
-    @media(max-width:600px){.crm-top{padding:12px 16px}.crm-content{padding:14px}.crm-heading{display:block;padding:18px}.crm-heading .crm-btn{margin-top:14px}.crm-kpis{grid-template-columns:1fr 1fr;gap:9px}.crm-kpi{padding:13px}.crm-kpi strong{font-size:22px}.crm-search{min-width:100%}.crm-spacer{display:none}.crm-toolbar{align-items:stretch}.crm-role{max-width:180px}.crm-crumb{font-size:12px}}
+    @media(max-width:600px){.crm-top{padding:12px 16px}.crm-content{padding:14px}.crm-heading{display:block;padding:18px}.crm-heading .crm-btn{margin-top:14px}.crm-approval-heading-actions{margin-top:12px}.crm-approval-heading-actions .crm-btn{margin:0}.crm-kpis{grid-template-columns:1fr 1fr;gap:9px}.crm-kpi{padding:13px}.crm-kpi strong{font-size:22px}.crm-search{min-width:100%}.crm-spacer{display:none}.crm-toolbar{align-items:stretch}.crm-role{max-width:180px}.crm-crumb{font-size:12px}}
   `;
 
   function esc(value) {
@@ -222,6 +223,82 @@
       }
       if (event.target.closest("#crm-create")) showToast("Đã mở biểu mẫu tạo mới " + page.title + ".");
     });
+  }
+
+  function renderQuotesOrders() {
+    var orders = [
+      { id: "BG-2612-01", name: "Nguyễn Minh Anh", employeeId: "NV0102", customer: "Công ty Hoàng Long", type: "Báo giá", value: "245.000.000 đ · 16/12/2026", status: "pending" },
+      { id: "BG-2612-02", name: "Trần Quốc Bảo", employeeId: "NV0118", customer: "Tập đoàn An Phát", type: "Chiết khấu", value: "Giảm 12% · 14/12/2026", status: "pending" },
+      { id: "BG-2612-03", name: "Lê Thu Hương", employeeId: "NV0145", customer: "Thiết bị Minh Châu", type: "Hợp đồng", value: "580.000.000 đ · 12/12/2026", status: "approved" },
+      { id: "BG-2612-04", name: "Phạm Đức Long", employeeId: "NV0131", customer: "Vận tải Sao Việt", type: "Công nợ", value: "Gia hạn 15 ngày · 10/12/2026", status: "approved" }
+    ];
+    var statusLabels = { pending: "Chờ duyệt", approved: "Đã duyệt", rejected: "Từ chối" };
+    var filter = "all";
+    var content = document.getElementById("crm-content");
+
+    content.innerHTML =
+      '<section class="crm-heading"><div><h1>Báo giá & Đơn hàng<span class="crm-code">C04</span></h1><p>Quản lý báo giá, chiết khấu, hợp đồng và công nợ; theo dõi trạng thái và phê duyệt theo vai trò trong nhóm kinh doanh.</p></div><div class="crm-approval-heading-actions"><a class="crm-btn" href="c03-pipeline.html">Pipeline Team (C03-01)</a><button class="crm-btn primary" id="approval-all">Duyệt nhanh tất cả</button></div></section>' +
+      '<section class="crm-kpis"><article class="crm-kpi"><span>Đơn chờ tôi duyệt</span><strong id="approval-pending-count">2</strong><small>Phạm vi: Nhóm Kinh doanh B2B</small></article><article class="crm-kpi"><span>Đã duyệt trong tháng</span><strong id="approval-approved-count">2</strong><small>Tự động cập nhật C03 Pipeline</small></article><article class="crm-kpi"><span>Tổng giá trị báo giá Team</span><strong>1,28 tỷ</strong><small>Trong hạn mức cho phép</small></article><article class="crm-kpi"><span>Doanh số tháng / Chỉ tiêu</span><strong>18 / 20</strong><small>2 cơ hội sắp chốt</small></article></section>' +
+      '<section class="crm-panel"><div class="crm-toolbar"><div class="crm-tabs" id="approval-tabs"></div><span class="crm-spacer"></span><input id="approval-search" class="crm-search" type="search" placeholder="Tìm mã đơn, nhân sự, khách hàng…" aria-label="Tìm đơn hàng"><select id="approval-type" class="crm-select" aria-label="Lọc loại đơn"><option value="">Tất cả loại đơn</option><option>Báo giá</option><option>Chiết khấu</option><option>Hợp đồng</option><option>Công nợ</option></select></div><div class="crm-scroll"><table class="crm-approval-table"><thead><tr><th>MÃ ĐƠN</th><th>NHÂN SỰ</th><th>KHÁCH HÀNG</th><th>LOẠI ĐƠN</th><th>GIÁ TRỊ · NGÀY</th><th>TRẠNG THÁI</th><th>THAO TÁC (RBAC)</th></tr></thead><tbody id="approval-table-body"></tbody></table></div><div class="crm-approval-empty" id="approval-empty" hidden>Không có đơn phù hợp.</div></section>';
+
+    function renderOrders() {
+      var query = document.getElementById("approval-search").value.toLocaleLowerCase("vi");
+      var type = document.getElementById("approval-type").value;
+      var visibleOrders = orders.filter(function (order) {
+        var matchesFilter = filter === "all" || order.status === filter;
+        var searchable = [order.id, order.name, order.employeeId, order.customer, order.type, order.value].join(" ").toLocaleLowerCase("vi");
+        return matchesFilter && (!type || order.type === type) && searchable.indexOf(query) !== -1;
+      });
+      var rows = visibleOrders.map(function (order) {
+        var initialsText = initials(order.name);
+        var statusClassName = order.status === "approved" ? "good" : order.status === "rejected" ? "bad" : "warn";
+        var actions = order.status === "pending"
+          ? '<div class="crm-approval-actions"><button class="crm-approval-action approve" data-approval-action="approved" data-order-id="' + esc(order.id) + '">Duyệt</button><button class="crm-approval-action reject" data-approval-action="rejected" data-order-id="' + esc(order.id) + '">Từ chối</button></div>'
+          : '<span class="crm-approval-view">Chỉ xem</span>';
+        return '<tr><td class="crm-id">' + esc(order.id) + '</td><td><div class="crm-owner"><span class="crm-avatar crm-approval-avatar">' + esc(initialsText) + '</span><div><strong>' + esc(order.name) + '</strong><small>' + esc(order.employeeId) + '</small></div></div></td><td>' + esc(order.customer) + '</td><td><strong>' + esc(order.type) + '</strong></td><td>' + esc(order.value) + '</td><td><span class="crm-status ' + statusClassName + '">' + statusLabels[order.status] + '</span></td><td>' + actions + '</td></tr>';
+      }).join("");
+      var counts = { all: orders.length, pending: 0, approved: 0, rejected: 0 };
+      orders.forEach(function (order) { counts[order.status] += 1; });
+
+      document.getElementById("approval-table-body").innerHTML = rows;
+      document.getElementById("approval-empty").hidden = visibleOrders.length > 0;
+      document.getElementById("approval-pending-count").textContent = counts.pending;
+      document.getElementById("approval-approved-count").textContent = counts.approved;
+      document.getElementById("approval-tabs").innerHTML = [
+        ["all", "Tất cả"], ["pending", "Chờ duyệt"], ["approved", "Đã duyệt"], ["rejected", "Từ chối"]
+      ].map(function (item) {
+        return '<button class="crm-tab' + (filter === item[0] ? " active" : "") + '" data-approval-filter="' + item[0] + '">' + item[1] + " (" + counts[item[0]] + ")</button>";
+      }).join("");
+      var badge = document.querySelector('.crm-nav[href="c04-orders.html"] .crm-nav-badge');
+      if (badge) badge.textContent = counts.pending;
+    }
+
+    content.addEventListener("click", function (event) {
+      var filterButton = event.target.closest("[data-approval-filter]");
+      if (filterButton) {
+        filter = filterButton.dataset.approvalFilter;
+        renderOrders();
+        return;
+      }
+      var actionButton = event.target.closest("[data-approval-action]");
+      if (actionButton) {
+        var order = orders.find(function (item) { return item.id === actionButton.dataset.orderId; });
+        if (order && order.status === "pending") {
+          order.status = actionButton.dataset.approvalAction;
+          renderOrders();
+        }
+        return;
+      }
+      if (event.target.closest("#approval-all")) {
+        orders.forEach(function (order) {
+          if (order.status === "pending") order.status = "approved";
+        });
+        renderOrders();
+      }
+    });
+    document.getElementById("approval-search").addEventListener("input", renderOrders);
+    document.getElementById("approval-type").addEventListener("change", renderOrders);
+    renderOrders();
   }
 
   function renderReports() {
@@ -340,11 +417,11 @@
     app.classList.add("crm-app");
     var pageCode = app.dataset.page;
     var page = pages[pageCode];
-    if (!page && pageCode !== "C07" && pageCode !== "C00" && pageCode !== "C10") {
+    if (!page && pageCode !== "C07" && pageCode !== "C00" && pageCode !== "C04" && pageCode !== "C10") {
       app.textContent = "Không tìm thấy trang CRM được yêu cầu.";
       return;
     }
-    document.title = "1CRM · " + (page ? page.title : pageCode === "C00" ? "Dashboard" : pageCode === "C10" ? "Cài đặt & RBAC" : "KPI Doanh số");
+    document.title = "1CRM · " + (page ? page.title : pageCode === "C00" ? "Dashboard" : pageCode === "C04" ? "C04 Báo giá & Đơn hàng" : pageCode === "C10" ? "Cài đặt & RBAC" : "KPI Doanh số");
     var nav = "";
     var activeGroup = "";
     navigation.forEach(function (item) {
@@ -356,13 +433,14 @@
       var badge = item[0] === "C04" ? '<span class="crm-nav-badge">2</span>' : "";
       nav += '<a class="crm-nav' + active + '" href="' + item[2] + '"><code>' + item[0] + "</code> " + item[1] + (badge ? " " + badge : "") + "</a>";
     });
-    var currentTitle = page ? esc(page.title) : pageCode === "C00" ? "Dashboard" : pageCode === "C10" ? "Cài đặt & RBAC" : "KPI Doanh số";
+    var currentTitle = page ? esc(page.title) : pageCode === "C00" ? "Dashboard" : pageCode === "C04" ? "C04 Báo giá & Đơn hàng" : pageCode === "C10" ? "Cài đặt & RBAC" : "KPI Doanh số";
     app.innerHTML = '<aside class="crm-side"><div class="crm-brand"><div class="crm-logo">1C</div><div><strong>1Office · 1CRM</strong><small>C04 · Báo giá & Đơn hàng</small></div></div>' + nav + '</aside><main class="crm-main"><header class="crm-top"><div class="crm-crumb"><a href="index.html">1CRM</a> / <b>' + currentTitle + '</b></div><label class="crm-crumb">Vai trò: <select class="crm-role" aria-label="Vai trò"><option>SALE · Cá nhân</option><option selected>MGR · Nhóm kinh doanh</option><option>DIR · Toàn công ty</option></select></label></header><div class="crm-content" id="crm-content"></div></main>';
     var style = document.createElement("style");
     style.textContent = styles;
     document.head.appendChild(style);
     if (page) renderListPage(page);
     else if (pageCode === "C00") renderDashboard();
+    else if (pageCode === "C04") renderQuotesOrders();
     else if (pageCode === "C10") renderAccessControl();
     else renderReports();
   }
