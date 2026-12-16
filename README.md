@@ -15,7 +15,7 @@ Mở [index.html](./index.html) trong trình duyệt để xem sitemap. Chọn m
 - [Mở Lead](https://phanthanhhung312it-design.github.io/CRM/c01-leads.html)
 - [Mở Khách hàng](https://phanthanhhung312it-design.github.io/CRM/c02-customers.html)
 - [Mở Cơ hội & Pipeline](https://phanthanhhung312it-design.github.io/CRM/c03-pipeline.html)
-- [Mở template C04-03 · Phê duyệt Báo giá & Chiết khấu](https://phanthanhhung312it-design.github.io/CRM/c04-03.html)
+- [Mở C04 · Báo giá & Đơn hàng](https://phanthanhhung312it-design.github.io/CRM/c04-orders.html)
 - [Mở Ticket hỗ trợ](https://phanthanhhung312it-design.github.io/CRM/c05-support.html)
 - [Mở Marketing](https://phanthanhhung312it-design.github.io/CRM/c06-marketing.html)
 - [Mở C07 · KPI Doanh số](https://phanthanhhung312it-design.github.io/CRM/c07-reports.html)
@@ -27,6 +27,6 @@ Mở [index.html](./index.html) trong trình duyệt để xem sitemap. Chọn m
 ## Tệp chính
 
 - `index.html` — sitemap, vai trò và ma trận phân quyền.
-- `crm-pages.js` — giao diện và tương tác dùng chung cho các page C00-C03, C05-C09.
+- `crm-pages.js` — giao diện và tương tác dùng chung cho các page C00-C03, C05-C10.
 - `c00-dashboard.html`, `c01-leads.html`, `c02-customers.html`, `c03-pipeline.html`, `c05-support.html`, `c06-marketing.html`, `c07-reports.html`, `c08-okr.html`, `c09-integrations.html`, `c10-settings.html` — các page CRM.
-- `c04-03.html` — template trang phê duyệt.
+- `c04-orders.html` — module C04 quản lý báo giá, đơn hàng và phê duyệt.

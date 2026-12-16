@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>1CRM · C04-03 Phê duyệt Báo giá & Chiết khấu</title>
-<meta name="claude:search" content="Trang quản trị CRM phê duyệt báo giá, chiết khấu và hợp đồng trực tuyến cho trưởng nhóm kinh doanh. Có thẻ KPI, tab trạng thái, tìm kiếm, bảng đơn với nút Duyệt/Từ chối theo phân quyền RBAC. Giao diện sidebar tối, màu cam, giống template 1Office 1HRM.">
+<title>1CRM · C04 Báo giá & Đơn hàng</title>
+<meta name="description" content="Quản lý báo giá, chiết khấu, hợp đồng và đơn hàng; theo dõi trạng thái, KPI và phê duyệt theo vai trò CRM.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f6f7f9;--card:#fff;--tx:#111827;--mu:#5b6472;--bd:#e5e7eb;--or:#1d6fd8;--orl:#e8f1fd;--side:#0f1b33;--st:#e6edf8;
@@ -67,14 +67,14 @@ tr:last-child td{border-bottom:0}
 <body>
 <div class="app">
 <aside>
-  <div class="brand"><div class="logo">1C</div><div><b>1Office · 1CRM</b><small>Template Chuẩn C04-03</small></div></div>
+  <div class="brand"><div class="logo">1C</div><div><b>1Office · 1CRM</b><small>C04 · Báo giá & Đơn hàng</small></div></div>
   <div class="grp">C00 · NỀN TẢNG</div>
   <a class="nav" href="c00-dashboard.html"><code>C00-02</code> Dashboard</a>
   <div class="grp">BÁN HÀNG & KHÁCH HÀNG</div>
   <a class="nav" href="c01-leads.html"><code>C01</code> Lead</a>
   <a class="nav" href="c02-customers.html"><code>C02</code> Khách hàng</a>
   <a class="nav" href="c03-pipeline.html"><code>C03</code> Cơ hội · Pipeline</a>
-  <a class="nav on" href="c04-03.html"><code>C04-03</code> Báo giá & Phê duyệt <span class="bd" id="badge">2</span></a>
+  <a class="nav on" href="c04-orders.html"><code>C04</code> Báo giá & Đơn hàng <span class="bd" id="badge">2</span></a>
   <div class="grp">CHĂM SÓC & MARKETING</div>
   <a class="nav" href="c05-support.html"><code>C05</code> Ticket hỗ trợ</a>
   <a class="nav" href="c06-marketing.html"><code>C06</code> Marketing</a>
@@ -86,13 +86,13 @@ tr:last-child td{border-bottom:0}
 </aside>
 <main>
   <div class="top">
-    <div class="crumb"><i>1CRM</i> / C04. Báo giá & Đơn hàng / <b>C04-03. Phê duyệt trực tuyến</b></div>
+    <div class="crumb"><i>1CRM</i> / <b>C04. Báo giá & Đơn hàng</b></div>
     <label><b>Vai trò:</b> <select class="role"><option>MGR · Trưởng nhóm kinh doanh (Team)</option><option>DIR · Giám đốc (Công ty)</option><option>SALE · Nhân viên (Cá nhân)</option></select></label>
   </div>
   <div class="wrap">
     <section class="card head">
-      <h1>Phê duyệt Báo giá & Chiết khấu <span class="tag">C04-03</span><span class="pill">TEAM · Nhóm Kinh doanh B2B (R/U/A)</span></h1>
-      <p>Phê duyệt báo giá, chiết khấu đặc biệt, hợp đồng và gia hạn công nợ của đội ngũ kinh doanh trực thuộc.</p>
+      <h1>Báo giá & Đơn hàng <span class="tag">C04</span><span class="pill">TEAM · Nhóm Kinh doanh B2B (R/U/A)</span></h1>
+      <p>Quản lý báo giá, chiết khấu, hợp đồng và công nợ; theo dõi trạng thái và phê duyệt theo vai trò trong nhóm kinh doanh.</p>
       <a class="btn" href="c03-pipeline.html">Pipeline Team (C03-01)</a> <button class="btn pr" id="all">Duyệt nhanh tất cả</button>
     </section>
     <section class="kpis">
