@@ -8,19 +8,6 @@ Các page còn lại dùng chung giao diện, có dữ liệu minh họa, KPI, t
 
 Mở [trang chủ](./index.html) hoặc [C00 Dashboard](./c00-dashboard.html) để vào CRM. Trang chủ tự chuyển đến Dashboard; sitemap cũ đã được bỏ. [C04](./c04-orders.html) là template được chọn để minh họa.
 
-## Live Demo
-
-- [Mở Dashboard CRM](https://phanthanhhung312it-design.github.io/CRM/)
-- [Mở Lead](https://phanthanhhung312it-design.github.io/CRM/c01-leads.html)
-- [Mở Khách hàng](https://phanthanhhung312it-design.github.io/CRM/c02-customers.html)
-- [Mở Cơ hội & Pipeline](https://phanthanhhung312it-design.github.io/CRM/c03-pipeline.html)
-- [Mở C04 · Báo giá & Đơn hàng](https://phanthanhhung312it-design.github.io/CRM/c04-orders.html)
-- [Mở Ticket hỗ trợ](https://phanthanhhung312it-design.github.io/CRM/c05-support.html)
-- [Mở Marketing](https://phanthanhhung312it-design.github.io/CRM/c06-marketing.html)
-- [Mở C07 · KPI Doanh số](https://phanthanhhung312it-design.github.io/CRM/c07-reports.html)
-- [Mở C08 · Mục tiêu OKR](https://phanthanhhung312it-design.github.io/CRM/c08-okr.html)
-- [Mở C09 · Tích hợp & Kết nối](https://phanthanhhung312it-design.github.io/CRM/c09-integrations.html)
-- [Mở C10 · Cài đặt & RBAC](https://phanthanhhung312it-design.github.io/CRM/c10-settings.html)
 
 
 ## Tệp chính
