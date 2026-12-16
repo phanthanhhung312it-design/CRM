@@ -20,7 +20,7 @@ aside{background:var(--side);color:#e8ecf4;padding:18px 14px}
 .logo{background:var(--or);color:#fff;font-weight:800;border-radius:10px;width:44px;height:44px;display:grid;place-items:center}
 .brand b{display:block;font-size:17px}.brand small{color:#9fb0cc}
 .grp{font-size:12px;letter-spacing:.08em;color:#8fa0bd;margin:18px 8px 6px;font-weight:600}
-.nav{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;color:#dbe4f3;cursor:default}
+.nav{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;color:#dbe4f3;text-decoration:none}
 .nav code{font:11px ui-monospace,Consolas,monospace;color:#8fa0bd}
 .nav.on{background:var(--or);color:#fff;font-weight:600}.nav.on code{color:#d6e6ff}
 .nav .bd{margin-left:auto;background:#ffffff40;border-radius:99px;padding:1px 9px;font-size:13px}
@@ -36,7 +36,7 @@ h1{margin:0 0 6px;font-size:26px;display:flex;flex-wrap:wrap;gap:10px;align-item
 .tag{font:700 12px ui-monospace,monospace;background:#0f1b33;color:#fff;border-radius:6px;padding:3px 8px}
 .pill{font:600 13px "Segoe UI",sans-serif;background:var(--in);color:var(--int);border-radius:99px;padding:4px 12px}
 .head p{margin:0 0 14px;color:var(--mu)}
-.btn{font:inherit;font-weight:600;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 16px;cursor:pointer}
+.btn{display:inline-block;text-decoration:none;font:inherit;font-weight:600;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 16px;cursor:pointer}
 .btn.pr{background:var(--or);border-color:var(--or);color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0}
 .kpi{padding:18px 20px;border-left:4px solid var(--or)}
@@ -69,16 +69,16 @@ tr:last-child td{border-bottom:0}
 <aside>
   <div class="brand"><div class="logo">1C</div><div><b>1Office · 1CRM</b><small>Template Chuẩn C04-03</small></div></div>
   <div class="grp">C00 · NỀN TẢNG</div>
-  <div class="nav"><code>C00-02</code> Dashboard</div>
+  <a class="nav" href="c00-dashboard.html"><code>C00-02</code> Dashboard</a>
   <div class="grp">BÁN HÀNG & KHÁCH HÀNG</div>
-  <div class="nav"><code>C01</code> Lead</div>
-  <div class="nav"><code>C02</code> Khách hàng</div>
-  <div class="nav"><code>C03</code> Cơ hội · Pipeline</div>
-  <div class="nav on"><code>C04-03</code> Báo giá & Phê duyệt <span class="bd" id="badge">2</span></div>
+  <a class="nav" href="c01-leads.html"><code>C01</code> Lead</a>
+  <a class="nav" href="c02-customers.html"><code>C02</code> Khách hàng</a>
+  <a class="nav" href="c03-pipeline.html"><code>C03</code> Cơ hội · Pipeline</a>
+  <a class="nav on" href="c04-03.html"><code>C04-03</code> Báo giá & Phê duyệt <span class="bd" id="badge">2</span></a>
   <div class="grp">CHĂM SÓC & MARKETING</div>
-  <div class="nav"><code>C05</code> Ticket hỗ trợ</div>
-  <div class="nav"><code>C06</code> Marketing</div>
-  <div class="nav"><code>C07</code> Báo cáo</div>
+  <a class="nav" href="c05-support.html"><code>C05</code> Ticket hỗ trợ</a>
+  <a class="nav" href="c06-marketing.html"><code>C06</code> Marketing</a>
+  <a class="nav" href="c07-reports.html"><code>C07</code> Báo cáo</a>
 </aside>
 <main>
   <div class="top">
@@ -89,7 +89,7 @@ tr:last-child td{border-bottom:0}
     <section class="card head">
       <h1>Phê duyệt Báo giá & Chiết khấu <span class="tag">C04-03</span><span class="pill">TEAM · Nhóm Kinh doanh B2B (R/U/A)</span></h1>
       <p>Phê duyệt báo giá, chiết khấu đặc biệt, hợp đồng và gia hạn công nợ của đội ngũ kinh doanh trực thuộc.</p>
-      <button class="btn">Pipeline Team (C03-01)</button> <button class="btn pr" id="all">Duyệt nhanh tất cả</button>
+      <a class="btn" href="c03-pipeline.html">Pipeline Team (C03-01)</a> <button class="btn pr" id="all">Duyệt nhanh tất cả</button>
     </section>
     <section class="kpis">
       <div class="card kpi"><span>Đơn chờ tôi duyệt</span><strong id="k1">2</strong><small>Phạm vi: Nhóm Kinh doanh B2B</small></div>

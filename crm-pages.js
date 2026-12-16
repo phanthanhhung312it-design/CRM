@@ -1,0 +1,261 @@
+(function () {
+  "use strict";
+
+  var pages = {
+    C01: {
+      code: "C01", title: "Quản lý Lead", group: "Bán hàng & Khách hàng",
+      description: "Tiếp nhận, phân loại và theo dõi các đầu mối tiềm năng trước khi chuyển thành cơ hội.",
+      stats: [["Lead mới", "48", "+12 tuần này"], ["Đang chăm sóc", "126", "Trong phạm vi của bạn"], ["Tỷ lệ đủ điều kiện", "38%", "+4% so với tháng trước"], ["Chuyển đổi tháng này", "24", "Mục tiêu: 30"]],
+      columns: [["lead", "LEAD"], ["contact", "NGƯỜI LIÊN HỆ"], ["source", "NGUỒN"], ["owner", "PHỤ TRÁCH"], ["score", "ĐIỂM"], ["status", "TRẠNG THÁI"], ["date", "CẬP NHẬT"]],
+      filters: [["all", "Tất cả"], ["Mới", "Mới"], ["Đang liên hệ", "Đang liên hệ"], ["Đủ điều kiện", "Đủ điều kiện"], ["Đã chuyển đổi", "Đã chuyển đổi"]],
+      action: "Tiếp tục",
+      rows: [
+        { lead: "Công ty Minh Phát", contact: "Nguyễn Hoàng Nam", source: "Website", owner: "Lê Minh", score: "92", status: "Mới", date: "15/12/2026" },
+        { lead: "An Bình Logistics", contact: "Trần Thu Hà", source: "Sự kiện", owner: "Phạm Thảo", score: "86", status: "Đang liên hệ", date: "15/12/2026" },
+        { lead: "VinaTech Solutions", contact: "Đỗ Quốc Việt", source: "Giới thiệu", owner: "Lê Minh", score: "78", status: "Đủ điều kiện", date: "14/12/2026" },
+        { lead: "Nội thất Gia Khang", contact: "Vũ Ngọc Anh", source: "Facebook", owner: "Nguyễn An", score: "54", status: "Mới", date: "14/12/2026" },
+        { lead: "Thực phẩm Đại Nam", contact: "Bùi Đức Long", source: "Website", owner: "Phạm Thảo", score: "71", status: "Đã chuyển đổi", date: "13/12/2026" }
+      ]
+    },
+    C02: {
+      code: "C02", title: "Khách hàng", group: "Bán hàng & Khách hàng",
+      description: "Quản lý hồ sơ doanh nghiệp, đầu mối liên hệ và lịch sử tương tác tập trung.",
+      stats: [["Tổng khách hàng", "1.284", "+36 trong tháng"], ["Đang hoạt động", "968", "75% danh mục"], ["Khách hàng trọng điểm", "86", "Phân khúc Strategic"], ["Cần chăm sóc", "23", "Không tương tác >30 ngày"]],
+      columns: [["account", "KHÁCH HÀNG"], ["industry", "NGÀNH"], ["owner", "PHỤ TRÁCH"], ["revenue", "DOANH THU NĂM"], ["health", "SỨC KHỎE"], ["status", "TRẠNG THÁI"], ["updated", "CẬP NHẬT"]],
+      filters: [["all", "Tất cả"], ["Hoạt động", "Hoạt động"], ["Tiềm năng", "Tiềm năng"], ["Cần chăm sóc", "Cần chăm sóc"]],
+      action: "Xem hồ sơ",
+      rows: [
+        { account: "Tập đoàn An Phát", industry: "Sản xuất", owner: "Nguyễn Minh", revenue: "2,4 tỷ", health: "Tốt", status: "Hoạt động", updated: "Hôm nay" },
+        { account: "Công ty Hoàng Long", industry: "Logistics", owner: "Trần Quốc", revenue: "1,8 tỷ", health: "Ổn định", status: "Hoạt động", updated: "Hôm qua" },
+        { account: "Thiết bị Minh Châu", industry: "Thương mại", owner: "Lê Thu", revenue: "860 triệu", health: "Cần chú ý", status: "Cần chăm sóc", updated: "08/12/2026" },
+        { account: "Vận tải Sao Việt", industry: "Vận tải", owner: "Phạm Đức", revenue: "—", health: "Mới", status: "Tiềm năng", updated: "12/12/2026" },
+        { account: "Nội thất Gia Khang", industry: "Nội thất", owner: "Nguyễn Minh", revenue: "420 triệu", health: "Ổn định", status: "Hoạt động", updated: "10/12/2026" }
+      ]
+    },
+    C03: {
+      code: "C03", title: "Cơ hội & Pipeline", group: "Bán hàng & Khách hàng",
+      description: "Theo dõi cơ hội theo từng giai đoạn bán hàng, giá trị dự kiến và khả năng chốt.",
+      filterKey: "stage",
+      stats: [["Cơ hội đang mở", "42", "Toàn pipeline"], ["Giá trị pipeline", "8,64 tỷ", "+18% quý này"], ["Dự báo doanh thu", "3,12 tỷ", "Theo xác suất chốt"], ["Tỷ lệ thắng", "31%", "Mục tiêu: 35%"]],
+      columns: [["opportunity", "CƠ HỘI"], ["account", "KHÁCH HÀNG"], ["stage", "GIAI ĐOẠN"], ["value", "GIÁ TRỊ"], ["probability", "XÁC SUẤT"], ["owner", "PHỤ TRÁCH"], ["close", "NGÀY DỰ KIẾN"]],
+      filters: [["all", "Tất cả"], ["Khám phá", "Khám phá"], ["Đề xuất", "Đề xuất"], ["Đàm phán", "Đàm phán"], ["Thắng", "Thắng"]],
+      action: "Cập nhật",
+      rows: [
+        { opportunity: "Mở rộng hệ thống ERP", account: "Tập đoàn An Phát", stage: "Đàm phán", value: "1,25 tỷ", probability: "75%", owner: "Nguyễn Minh", close: "28/12/2026" },
+        { opportunity: "Gói vận hành kho", account: "Hoàng Long Logistics", stage: "Đề xuất", value: "860 triệu", probability: "50%", owner: "Trần Quốc", close: "05/01/2027" },
+        { opportunity: "Thiết bị chi nhánh mới", account: "Minh Châu", stage: "Khám phá", value: "420 triệu", probability: "25%", owner: "Lê Thu", close: "18/01/2027" },
+        { opportunity: "Gia hạn dịch vụ 2027", account: "Vận tải Sao Việt", stage: "Thắng", value: "580 triệu", probability: "100%", owner: "Phạm Đức", close: "12/12/2026" }
+      ]
+    },
+    C05: {
+      code: "C05", title: "Ticket hỗ trợ", group: "Chăm sóc & Marketing",
+      description: "Tiếp nhận, phân loại và phối hợp xử lý yêu cầu hỗ trợ sau bán hàng.",
+      stats: [["Ticket đang mở", "28", "8 ticket ưu tiên cao"], ["Chờ phản hồi", "11", "Từ khách hàng"], ["SLA đúng hạn", "94%", "Mục tiêu: 95%"], ["Thời gian phản hồi", "2,4 giờ", "Trung bình tháng này"]],
+      columns: [["ticket", "MÃ TICKET"], ["subject", "YÊU CẦU"], ["account", "KHÁCH HÀNG"], ["priority", "ƯU TIÊN"], ["assignee", "NGƯỜI XỬ LÝ"], ["status", "TRẠNG THÁI"], ["due", "HẠN SLA"]],
+      filters: [["all", "Tất cả"], ["Mới", "Mới"], ["Đang xử lý", "Đang xử lý"], ["Chờ khách hàng", "Chờ khách hàng"], ["Đã giải quyết", "Đã giải quyết"]],
+      action: "Giải quyết",
+      rows: [
+        { ticket: "TK-2612-084", subject: "Không đồng bộ dữ liệu đơn hàng", account: "Tập đoàn An Phát", priority: "Cao", assignee: "Hoàng Phúc", status: "Mới", due: "Còn 1 giờ" },
+        { ticket: "TK-2612-083", subject: "Yêu cầu hướng dẫn báo cáo", account: "Hoàng Long Logistics", priority: "Trung bình", assignee: "Ngọc Mai", status: "Đang xử lý", due: "Còn 5 giờ" },
+        { ticket: "TK-2612-080", subject: "Cập nhật thông tin người dùng", account: "Minh Châu", priority: "Thấp", assignee: "Hoàng Phúc", status: "Chờ khách hàng", due: "Còn 1 ngày" },
+        { ticket: "TK-2612-076", subject: "Lỗi xuất file PDF", account: "Vận tải Sao Việt", priority: "Cao", assignee: "Ngọc Mai", status: "Đã giải quyết", due: "Đúng hạn" }
+      ]
+    },
+    C06: {
+      code: "C06", title: "Marketing", group: "Chăm sóc & Marketing",
+      description: "Lập chiến dịch đa kênh, theo dõi ngân sách và đo lường lead tạo mới.",
+      stats: [["Chiến dịch hoạt động", "8", "Trên 3 kênh"], ["Lead từ Marketing", "326", "+22% tháng trước"], ["Ngân sách đã dùng", "68%", "Trong kế hoạch"], ["Chi phí / Lead", "184.000 đ", "Giảm 8%"]],
+      columns: [["campaign", "CHIẾN DỊCH"], ["channel", "KÊNH"], ["audience", "ĐỐI TƯỢNG"], ["budget", "NGÂN SÁCH"], ["leads", "LEAD"], ["status", "TRẠNG THÁI"], ["period", "THỜI GIAN"]],
+      filters: [["all", "Tất cả"], ["Đang chạy", "Đang chạy"], ["Bản nháp", "Bản nháp"], ["Đã kết thúc", "Đã kết thúc"]],
+      action: "Tạm dừng",
+      rows: [
+        { campaign: "Giải pháp CRM cho sản xuất", channel: "Email · Ads", audience: "SME ngành sản xuất", budget: "45 triệu", leads: "126", status: "Đang chạy", period: "01–31/12/2026" },
+        { campaign: "Webinar chuyển đổi số Q4", channel: "Sự kiện", audience: "Quản lý vận hành", budget: "28 triệu", leads: "84", status: "Đang chạy", period: "10–20/12/2026" },
+        { campaign: "Ưu đãi cuối năm", channel: "Facebook", audience: "Khách hàng hiện hữu", budget: "32 triệu", leads: "116", status: "Bản nháp", period: "20–31/12/2026" },
+        { campaign: "Bản tin sản phẩm tháng 11", channel: "Email", audience: "Toàn bộ khách hàng", budget: "12 triệu", leads: "92", status: "Đã kết thúc", period: "01–30/11/2026" }
+      ]
+    }
+  };
+
+  var navigation = [
+    ["C00", "Dashboard", "c00-dashboard.html"],
+    ["C01", "Lead", "c01-leads.html"],
+    ["C02", "Khách hàng", "c02-customers.html"],
+    ["C03", "Cơ hội · Pipeline", "c03-pipeline.html"],
+    ["C04-03", "Phê duyệt Báo giá", "c04-03.html"],
+    ["C05", "Ticket hỗ trợ", "c05-support.html"],
+    ["C06", "Marketing", "c06-marketing.html"],
+    ["C07", "Báo cáo", "c07-reports.html"]
+  ];
+
+  var styles = `
+    :root{--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#dce4ef;--primary:#1d6fd8;--soft:#e8f1fd;--navy:#0f1b33;--green:#087a55;--green-soft:#e6f7ef;--amber:#9a6700;--amber-soft:#fff4d6;--red:#b42318;--red-soft:#feeceb}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+    .crm-app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.crm-side{padding:20px 14px;background:var(--navy);color:#edf3ff}
+    .crm-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;border-bottom:1px solid #ffffff22}.crm-logo{display:grid;width:42px;height:42px;place-items:center;border-radius:11px;background:var(--primary);font-weight:800}.crm-brand strong{display:block;font-size:16px}.crm-brand small{color:#aebdd4}
+    .crm-group{margin:20px 8px 7px;color:#8798b5;font-size:11px;font-weight:700;letter-spacing:.08em}.crm-nav{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:9px;color:#dce6f7;text-decoration:none}.crm-nav:hover{background:#ffffff16}.crm-nav.active{background:var(--primary);color:#fff;font-weight:700}.crm-nav code{color:#91a6c7;font:11px ui-monospace,Consolas,monospace}.crm-nav.active code{color:#dceaff}
+    .crm-main{min-width:0}.crm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 26px;background:var(--card);border-bottom:1px solid var(--line)}.crm-crumb{color:var(--muted)}.crm-crumb b{color:var(--text)}.crm-role{padding:7px 10px;border:1px solid #b9d4f7;border-radius:9px;background:var(--soft);color:var(--primary);font:600 13px inherit}
+    .crm-content{padding:24px 26px}.crm-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.crm-heading h1{margin:0 0 5px;font-size:25px}.crm-heading p{margin:0;color:var(--muted)}.crm-code{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:6px;background:var(--navy);color:white;font:700 12px ui-monospace,Consolas,monospace;vertical-align:middle}
+    .crm-btn{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:600 13px inherit;cursor:pointer;white-space:nowrap}.crm-btn.primary{border-color:var(--primary);background:var(--primary);color:white}.crm-btn:hover{filter:brightness(.97)}
+    .crm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}.crm-kpi{padding:17px 18px;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:13px;background:var(--card)}.crm-kpi span{color:var(--muted)}.crm-kpi strong{display:block;margin:4px 0;font-size:26px}.crm-kpi small{color:var(--green)}
+    .crm-panel{border:1px solid var(--line);border-radius:15px;background:var(--card);overflow:hidden}.crm-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px}.crm-tabs{display:flex;flex-wrap:wrap;gap:5px}.crm-tab{padding:7px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text);font:600 13px inherit;cursor:pointer}.crm-tab.active{border-color:#bdd5f5;background:var(--soft);color:var(--primary)}.crm-spacer{flex:1}
+    .crm-search,.crm-select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:inherit}.crm-search{min-width:220px}.crm-scroll{overflow:auto}table{width:100%;min-width:800px;border-collapse:collapse}th{padding:12px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#f8fafc;color:var(--muted);font-size:11px;letter-spacing:.06em;text-align:left;white-space:nowrap}td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tbody tr:last-child td{border-bottom:0}.crm-id{color:var(--primary);font:700 12px ui-monospace,Consolas,monospace}.crm-owner{display:flex;align-items:center;gap:8px;white-space:nowrap}.crm-avatar{display:grid;width:31px;height:31px;place-items:center;border:1px solid #bdd5f5;border-radius:50%;background:var(--soft);color:var(--primary);font-size:11px;font-weight:700}.crm-status{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--primary);font-size:12px;font-weight:600;white-space:nowrap}.crm-status.good{background:var(--green-soft);color:var(--green)}.crm-status.warn{background:var(--amber-soft);color:var(--amber)}.crm-status.bad{background:var(--red-soft);color:var(--red)}.crm-row-action{padding:6px 9px;border:0;border-radius:7px;background:var(--soft);color:var(--primary);font:600 12px inherit;cursor:pointer}.crm-empty{padding:28px;text-align:center;color:var(--muted)}.crm-toast{position:fixed;right:20px;bottom:20px;padding:12px 16px;border-radius:10px;background:var(--navy);color:#fff;box-shadow:0 8px 30px #15233b33}
+    .crm-section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.crm-section-title h2{margin:0;font-size:17px}.crm-section-title span{color:var(--muted);font-size:13px}.crm-reports{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:16px}.crm-report-card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.crm-report-card h3{margin:0 0 14px;font-size:15px}.crm-bars{display:flex;align-items:flex-end;gap:14px;height:180px;padding:12px 5px 0;border-bottom:1px solid var(--line)}.crm-bar-col{display:flex;flex:1;height:100%;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;color:var(--muted);font-size:11px}.crm-bar{width:min(34px,70%);min-height:8px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#4a91e8,#1d6fd8)}.crm-funnel{display:grid;gap:10px}.crm-funnel-row{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.crm-funnel-track{height:8px;margin-top:5px;border-radius:99px;background:#edf1f7;overflow:hidden}.crm-funnel-fill{height:100%;border-radius:inherit;background:var(--primary)}.crm-report-list{display:grid;gap:12px}.crm-report-item{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}.crm-report-item:last-child{padding:0;border:0}.crm-report-item small{display:block;color:var(--muted)}
+    @media(max-width:1000px){.crm-app{grid-template-columns:1fr}.crm-side{display:none}.crm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-content{padding:18px}.crm-reports{grid-template-columns:1fr}}
+    @media(max-width:600px){.crm-top{padding:12px 16px}.crm-content{padding:14px}.crm-heading{display:block;padding:18px}.crm-heading .crm-btn{margin-top:14px}.crm-kpis{grid-template-columns:1fr 1fr;gap:9px}.crm-kpi{padding:13px}.crm-kpi strong{font-size:22px}.crm-search{min-width:100%}.crm-spacer{display:none}.crm-toolbar{align-items:stretch}.crm-role{max-width:180px}.crm-crumb{font-size:12px}}
+  `;
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+    });
+  }
+
+  function initials(name) {
+    var parts = String(name).trim().split(/\s+/);
+    return (parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : "")).toUpperCase();
+  }
+
+  function statusClass(value) {
+    if (/đã|thắng|tốt|ổn định/i.test(value)) return "good";
+    if (/chờ|cần|cao|đàm phán|liên hệ|đề xuất|bản nháp/i.test(value)) return "warn";
+    if (/quá hạn|thua|lỗi/i.test(value)) return "bad";
+    return "";
+  }
+
+  function renderTable(page) {
+    var query = document.getElementById("crm-search").value.toLocaleLowerCase("vi");
+    var filter = document.querySelector(".crm-tab.active").dataset.filter;
+    var rows = page.rows.filter(function (row) {
+      var matchesFilter = filter === "all" || row[page.filterKey || "status"] === filter;
+      var matchesQuery = Object.keys(row).some(function (key) {
+        return String(row[key]).toLocaleLowerCase("vi").indexOf(query) !== -1;
+      });
+      return matchesFilter && matchesQuery;
+    });
+    var body = rows.map(function (row, index) {
+      var cells = page.columns.map(function (column) {
+        var key = column[0], value = row[key];
+        if (key === "owner" || key === "assignee") {
+          return '<td><div class="crm-owner"><span class="crm-avatar">' + esc(initials(value)) + '</span>' + esc(value) + '</div></td>';
+        }
+        if (key === "status" || key === "health" || key === "priority" || key === "stage") {
+          return '<td><span class="crm-status ' + statusClass(value) + '">' + esc(value) + '</span></td>';
+        }
+        if (index === 0 && (key === "lead" || key === "account" || key === "opportunity" || key === "ticket" || key === "campaign")) {
+          return '<td><strong>' + esc(value) + '</strong></td>';
+        }
+        return '<td>' + esc(value) + '</td>';
+      }).join("");
+      return "<tr>" + cells + '<td><button class="crm-row-action" data-row="' + page.rows.indexOf(row) + '">' + esc(page.action) + "</button></td></tr>";
+    }).join("");
+    document.getElementById("crm-table-body").innerHTML = body;
+    document.getElementById("crm-empty").hidden = rows.length > 0;
+  }
+
+  function renderListPage(page) {
+    var statHtml = page.stats.map(function (stat) {
+      return '<article class="crm-kpi"><span>' + esc(stat[0]) + "</span><strong>" + esc(stat[1]) + "</strong><small>" + esc(stat[2]) + "</small></article>";
+    }).join("");
+    var tabHtml = page.filters.map(function (filter, index) {
+      return '<button class="crm-tab' + (index === 0 ? " active" : "") + '" data-filter="' + esc(filter[0]) + '">' + esc(filter[1]) + "</button>";
+    }).join("");
+    var headHtml = page.columns.map(function (column) { return "<th>" + esc(column[1]) + "</th>"; }).join("");
+    document.getElementById("crm-content").innerHTML =
+      '<section class="crm-heading"><div><h1>' + esc(page.title) + '<span class="crm-code">' + esc(page.code) + '</span></h1><p>' + esc(page.description) + '</p></div><button class="crm-btn primary" id="crm-create">+ Tạo mới</button></section>' +
+      '<section class="crm-kpis">' + statHtml + "</section>" +
+      '<section class="crm-panel"><div class="crm-toolbar"><div class="crm-tabs">' + tabHtml + '</div><span class="crm-spacer"></span><input id="crm-search" class="crm-search" type="search" placeholder="Tìm kiếm trong danh sách..." aria-label="Tìm kiếm"></div>' +
+      '<div class="crm-scroll"><table><thead><tr>' + headHtml + "<th>THAO TÁC</th></tr></thead><tbody id=\"crm-table-body\"></tbody></table></div><div class=\"crm-empty\" id=\"crm-empty\" hidden>Không tìm thấy dữ liệu phù hợp.</div></section>";
+    renderTable(page);
+    document.getElementById("crm-search").addEventListener("input", function () { renderTable(page); });
+    document.querySelector(".crm-tabs").addEventListener("click", function (event) {
+      var tab = event.target.closest(".crm-tab");
+      if (!tab) return;
+      document.querySelectorAll(".crm-tab").forEach(function (item) { item.classList.toggle("active", item === tab); });
+      renderTable(page);
+    });
+    document.getElementById("crm-content").addEventListener("click", function (event) {
+      var action = event.target.closest(".crm-row-action");
+      if (action) {
+        showToast(page.action + " · " + page.rows[Number(action.dataset.row)][page.columns[0][0]]);
+        return;
+      }
+      if (event.target.closest("#crm-create")) showToast("Đã mở biểu mẫu tạo mới " + page.title + ".");
+    });
+  }
+
+  function renderReports() {
+    var months = [["T7", 44], ["T8", 58], ["T9", 51], ["T10", 72], ["T11", 66], ["T12", 88]];
+    var bars = months.map(function (item) {
+      return '<div class="crm-bar-col"><div class="crm-bar" style="height:' + item[1] + '%"></div><span>' + item[0] + "</span></div>";
+    }).join("");
+    var funnel = [["Lead", 100, "1.248"], ["Cơ hội", 68, "846"], ["Báo giá", 43, "532"], ["Thắng", 24, "298"]];
+    var funnelHtml = funnel.map(function (item) {
+      return '<div><div class="crm-funnel-row"><span>' + item[0] + "</span><strong>" + item[2] + '</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:' + item[1] + '%"></div></div></div>';
+    }).join("");
+    var ranking = [["Nguyễn Minh Anh", "2,45 tỷ"], ["Trần Quốc Bảo", "1,92 tỷ"], ["Lê Thu Hương", "1,68 tỷ"], ["Phạm Đức Long", "1,24 tỷ"]];
+    var rankingHtml = ranking.map(function (item, index) {
+      return '<div class="crm-report-item"><div><strong>' + (index + 1) + ". " + item[0] + "</strong><small>Doanh số ghi nhận tháng này</small></div><strong>" + item[1] + "</strong></div>";
+    }).join("");
+    document.getElementById("crm-content").innerHTML =
+      '<section class="crm-heading"><div><h1>Báo cáo & Phân tích<span class="crm-code">C07</span></h1><p>Tổng hợp hiệu quả bán hàng, chuyển đổi pipeline và hiệu suất đội ngũ.</p></div><select class="crm-role" id="report-period" aria-label="Kỳ báo cáo"><option>Tháng 12/2026</option><option>Quý 4/2026</option><option>Năm 2026</option></select></section>' +
+      '<section class="crm-kpis"><article class="crm-kpi"><span>Doanh thu thực đạt</span><strong>6,84 tỷ</strong><small>↑ 16% so với kỳ trước</small></article><article class="crm-kpi"><span>Chỉ tiêu hoàn thành</span><strong>82%</strong><small>8,2 / 10 tỷ đồng</small></article><article class="crm-kpi"><span>Cơ hội mới</span><strong>126</strong><small>↑ 12% so với kỳ trước</small></article><article class="crm-kpi"><span>Tỷ lệ chuyển đổi</span><strong>24%</strong><small>↑ 3 điểm phần trăm</small></article></section>' +
+      '<div class="crm-reports"><section class="crm-report-card"><h3>Doanh thu theo tháng · tỷ đồng</h3><div class="crm-bars">' + bars + '</div></section><section class="crm-report-card"><h3>Phễu chuyển đổi</h3><div class="crm-funnel">' + funnelHtml + '</div></section><section class="crm-report-card"><h3>Top nhân viên kinh doanh</h3><div class="crm-report-list">' + rankingHtml + '</div></section><section class="crm-report-card"><h3>Gợi ý hành động</h3><div class="crm-report-list"><div class="crm-report-item"><div><strong>14 cơ hội sắp đến hạn</strong><small>Cập nhật kế hoạch chốt trong 7 ngày tới</small></div><span class="crm-status warn">Theo dõi</span></div><div class="crm-report-item"><div><strong>3 nhóm vượt chỉ tiêu</strong><small>Doanh số đạt trên 100% kế hoạch</small></div><span class="crm-status good">Tốt</span></div><div class="crm-report-item"><div><strong>22 khách hàng giảm tương tác</strong><small>Chưa có hoạt động trong 30 ngày</small></div><span class="crm-status bad">Chăm sóc</span></div></div></section></div>';
+    document.getElementById("report-period").addEventListener("change", function () {
+      showToast("Đã chọn kỳ báo cáo: " + this.value + ".");
+    });
+  }
+
+  function renderDashboard() {
+    var activities = [
+      ["Nguyễn Minh Anh", "đã cập nhật cơ hội Mở rộng hệ thống ERP", "5 phút trước"],
+      ["Trần Quốc Bảo", "đã gửi báo giá cho Tập đoàn An Phát", "32 phút trước"],
+      ["Lê Thu Hương", "đã ghi nhận cuộc gọi với Thiết bị Minh Châu", "1 giờ trước"],
+      ["Phạm Đức Long", "đã chuyển lead VinaTech thành cơ hội", "2 giờ trước"]
+    ];
+    var activityHtml = activities.map(function (item) {
+      return '<div class="crm-report-item"><div><strong>' + esc(item[0]) + "</strong><small>" + esc(item[1]) + '</small></div><small>' + esc(item[2]) + "</small></div>";
+    }).join("");
+    document.getElementById("crm-content").innerHTML =
+      '<section class="crm-heading"><div><h1>Xin chào, Minh Anh <span class="crm-code">C00-02</span></h1><p>Tổng quan hoạt động kinh doanh và các việc cần ưu tiên hôm nay.</p></div><a class="crm-btn primary" href="c01-leads.html">+ Tạo lead</a></section>' +
+      '<section class="crm-kpis"><article class="crm-kpi"><span>Doanh số tháng</span><strong>1,64 tỷ</strong><small>82% chỉ tiêu · ↑ 12%</small></article><article class="crm-kpi"><span>Cơ hội đang mở</span><strong>42</strong><small>8 cơ hội cần theo dõi</small></article><article class="crm-kpi"><span>Lead mới tuần này</span><strong>26</strong><small>9 lead chưa liên hệ</small></article><article class="crm-kpi"><span>Việc cần xử lý</span><strong>7</strong><small>2 báo giá chờ phê duyệt</small></article></section>' +
+      '<div class="crm-reports"><section class="crm-report-card"><h3>Pipeline theo giai đoạn</h3><div class="crm-funnel"><div><div class="crm-funnel-row"><span>Khám phá</span><strong>14 · 2,1 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:82%"></div></div></div><div><div class="crm-funnel-row"><span>Đề xuất</span><strong>12 · 2,8 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:67%"></div></div></div><div><div class="crm-funnel-row"><span>Đàm phán</span><strong>9 · 2,4 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:49%"></div></div></div><div><div class="crm-funnel-row"><span>Chốt thành công</span><strong>7 · 1,3 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:35%"></div></div></div></div><div class="crm-section-title"><span>Phân tích nhanh theo giá trị cơ hội</span><a href="c03-pipeline.html">Mở pipeline →</a></div></section><section class="crm-report-card"><h3>Hoạt động gần đây</h3><div class="crm-report-list">' + activityHtml + '</div></section><section class="crm-report-card"><h3>Việc cần ưu tiên</h3><div class="crm-report-list"><div class="crm-report-item"><div><strong>Phê duyệt 2 báo giá</strong><small>Đang chờ xử lý trong nhóm</small></div><a href="c04-03.html">Xem</a></div><div class="crm-report-item"><div><strong>Liên hệ 9 lead mới</strong><small>Chưa có hoạt động chăm sóc</small></div><a href="c01-leads.html">Xem</a></div><div class="crm-report-item"><div><strong>Phản hồi 3 ticket</strong><small>Sắp đến hạn SLA</small></div><a href="c05-support.html">Xem</a></div></div></section><section class="crm-report-card"><h3>Lối tắt</h3><div class="crm-report-list"><div class="crm-report-item"><strong>Quản lý khách hàng</strong><a href="c02-customers.html">Mở danh sách →</a></div><div class="crm-report-item"><strong>Chiến dịch Marketing</strong><a href="c06-marketing.html">Theo dõi →</a></div><div class="crm-report-item"><strong>Báo cáo doanh số</strong><a href="c07-reports.html">Xem báo cáo →</a></div></div></section></div>';
+  }
+
+  function showToast(message) {
+    var previous = document.querySelector(".crm-toast");
+    if (previous) previous.remove();
+    var toast = document.createElement("div");
+    toast.className = "crm-toast";
+    toast.setAttribute("role", "status");
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    window.setTimeout(function () { toast.remove(); }, 2600);
+  }
+
+  function init() {
+    var app = document.getElementById("crm-app");
+    if (!app) return;
+    var pageCode = app.dataset.page;
+    var page = pages[pageCode];
+    if (!page && pageCode !== "C07" && pageCode !== "C00") {
+      app.textContent = "Không tìm thấy trang CRM được yêu cầu.";
+      return;
+    }
+    document.title = "1CRM · " + (page ? page.title : pageCode === "C00" ? "Dashboard" : "Báo cáo & Phân tích");
+    var nav = navigation.map(function (item) {
+      var active = item[0] === pageCode ? " active" : "";
+      return '<a class="crm-nav' + active + '" href="' + item[2] + '"><code>' + item[0] + "</code>" + item[1] + "</a>";
+    }).join("");
+    var currentTitle = page ? esc(page.title) : pageCode === "C00" ? "Dashboard" : "Báo cáo & Phân tích";
+    app.innerHTML = '<aside class="crm-side"><div class="crm-brand"><div class="crm-logo">1C</div><div><strong>1Office · 1CRM</strong><small>Workspace kinh doanh</small></div></div><div class="crm-group">TỔNG QUAN</div><a class="crm-nav" href="index.html"><code>00</code>Sitemap & phân quyền</a><div class="crm-group">MODULE CRM</div>' + nav + '</aside><main class="crm-main"><header class="crm-top"><div class="crm-crumb"><a href="index.html">1CRM</a> / <b>' + currentTitle + '</b></div><label class="crm-crumb">Vai trò: <select class="crm-role" aria-label="Vai trò"><option>SALE · Cá nhân</option><option selected>MGR · Nhóm kinh doanh</option><option>DIR · Toàn công ty</option></select></label></header><div class="crm-content" id="crm-content"></div></main>';
+    var style = document.createElement("style");
+    style.textContent = styles;
+    document.head.appendChild(style);
+    if (page) renderListPage(page);
+    else if (pageCode === "C00") renderDashboard();
+    else renderReports();
+  }
+
+  init();
+}());
