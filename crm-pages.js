@@ -130,7 +130,7 @@
     .crm-group{margin:18px 8px 6px;color:#8fa0bd;font-size:12px;font-weight:600;letter-spacing:.08em}.crm-nav{display:flex;gap:8px;align-items:center;padding:10px;border-radius:10px;color:#dbe4f3;text-decoration:none}.crm-nav:hover{background:#ffffff16}.crm-nav.active{background:var(--primary);color:#fff;font-weight:600}.crm-nav code{color:#8fa0bd;font:11px ui-monospace,Consolas,monospace}.crm-nav.active code{color:#d6e6ff}.crm-nav-badge{margin-left:auto;background:#ffffff40;border-radius:99px;padding:1px 9px;font-size:13px}
     .crm-main{min-width:0}.crm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 26px;background:var(--card);border-bottom:1px solid var(--line)}.crm-crumb{color:var(--muted)}.crm-crumb b{color:var(--text)}.crm-role{padding:7px 10px;border:1px solid #b9d4f7;border-radius:9px;background:var(--soft);color:var(--primary);font:600 13px inherit}
     .crm-content{padding:24px 26px}.crm-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.crm-heading h1{margin:0 0 5px;font-size:25px}.crm-heading p{margin:0;color:var(--muted)}.crm-code{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:6px;background:var(--navy);color:white;font:700 12px ui-monospace,Consolas,monospace;vertical-align:middle}
-    .crm-btn{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:600 13px inherit;cursor:pointer;white-space:nowrap}.crm-btn.primary{border-color:var(--primary);background:var(--primary);color:white}.crm-btn:hover{filter:brightness(.97)}
+    .crm-btn{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:600 13px inherit;cursor:pointer;white-space:nowrap}.crm-btn.primary{border-color:var(--primary);background:var(--primary);color:white}.crm-btn:hover{filter:brightness(.97)}.crm-btn:disabled{opacity:.55;cursor:not-allowed}
     .crm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}.crm-kpi{padding:17px 18px;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:13px;background:var(--card)}.crm-kpi span{color:var(--muted)}.crm-kpi strong{display:block;margin:4px 0;font-size:26px}.crm-kpi small{color:var(--green)}
     .crm-panel{border:1px solid var(--line);border-radius:15px;background:var(--card);overflow:hidden}.crm-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px}.crm-tabs{display:flex;flex-wrap:wrap;gap:5px}.crm-tab{padding:7px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text);font:600 13px inherit;cursor:pointer}.crm-tab.active{border-color:#bdd5f5;background:var(--soft);color:var(--primary)}.crm-spacer{flex:1}
     .crm-search,.crm-select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:inherit}.crm-search{min-width:220px}.crm-scroll{overflow:auto}table{width:100%;min-width:800px;border-collapse:collapse}th{padding:12px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#f8fafc;color:var(--muted);font-size:11px;letter-spacing:.06em;text-align:left;white-space:nowrap}td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tbody tr:last-child td{border-bottom:0}.crm-id{color:var(--primary);font:700 12px ui-monospace,Consolas,monospace}.crm-owner{display:flex;align-items:center;gap:8px;white-space:nowrap}.crm-avatar{display:grid;width:31px;height:31px;place-items:center;border:1px solid #bdd5f5;border-radius:50%;background:var(--soft);color:var(--primary);font-size:11px;font-weight:700}.crm-status{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--primary);font-size:12px;font-weight:600;white-space:nowrap}.crm-status.good{background:var(--green-soft);color:var(--green)}.crm-status.warn{background:var(--amber-soft);color:var(--amber)}.crm-status.bad{background:var(--red-soft);color:var(--red)}.crm-row-action{padding:6px 9px;border:0;border-radius:7px;background:var(--soft);color:var(--primary);font:600 12px inherit;cursor:pointer}.crm-empty{padding:28px;text-align:center;color:var(--muted)}.crm-toast{position:fixed;right:20px;bottom:20px;padding:12px 16px;border-radius:10px;background:var(--navy);color:#fff;box-shadow:0 8px 30px #15233b33}
@@ -154,9 +154,9 @@
   }
 
   function statusClass(value) {
-    if (/đã|thắng|tốt|ổn định/i.test(value)) return "good";
-    if (/chưa kết nối|quá hạn|thua|lỗi/i.test(value)) return "bad";
-    if (/chờ|cần|cao|đàm phán|liên hệ|đề xuất|bản nháp/i.test(value)) return "warn";
+    if (/chưa kết nối|quá hạn|từ chối|thua|lỗi/i.test(value)) return "bad";
+    if (/đã|thắng|tốt|ổn định|hoàn thành|đang hoạt động|đang chạy|đang kết nối/i.test(value)) return "good";
+    if (/chờ|cần|cao|trung bình|rủi ro|đàm phán|liên hệ|đề xuất|bản nháp/i.test(value)) return "warn";
     return "";
   }
 
@@ -233,18 +233,24 @@
       { id: "BG-2612-04", name: "Phạm Đức Long", employeeId: "NV0131", customer: "Vận tải Sao Việt", type: "Công nợ", value: "Gia hạn 15 ngày · 10/12/2026", status: "approved" }
     ];
     var statusLabels = { pending: "Chờ duyệt", approved: "Đã duyệt", rejected: "Từ chối" };
+    var currentUserName = "Nguyễn Minh Anh";
     var filter = "all";
     var content = document.getElementById("crm-content");
 
     content.innerHTML =
       '<section class="crm-heading"><div><h1>Báo giá & Đơn hàng<span class="crm-code">C04</span></h1><p>Quản lý báo giá, chiết khấu, hợp đồng và công nợ; theo dõi trạng thái và phê duyệt theo vai trò trong nhóm kinh doanh.</p></div><div class="crm-approval-heading-actions"><a class="crm-btn" href="c03-pipeline.html">Pipeline Team (C03-01)</a><button class="crm-btn primary" id="approval-all">Duyệt nhanh tất cả</button></div></section>' +
-      '<section class="crm-kpis"><article class="crm-kpi"><span>Đơn chờ tôi duyệt</span><strong id="approval-pending-count">2</strong><small>Phạm vi: Nhóm Kinh doanh B2B</small></article><article class="crm-kpi"><span>Đã duyệt trong tháng</span><strong id="approval-approved-count">2</strong><small>Tự động cập nhật C03 Pipeline</small></article><article class="crm-kpi"><span>Tổng giá trị báo giá Team</span><strong>1,28 tỷ</strong><small>Trong hạn mức cho phép</small></article><article class="crm-kpi"><span>Doanh số tháng / Chỉ tiêu</span><strong>18 / 20</strong><small>2 cơ hội sắp chốt</small></article></section>' +
+      '<section class="crm-kpis"><article class="crm-kpi"><span id="approval-pending-label">Đơn chờ tôi duyệt</span><strong id="approval-pending-count">2</strong><small id="approval-scope">Phạm vi: Nhóm Kinh doanh B2B</small></article><article class="crm-kpi"><span>Đã duyệt trong tháng</span><strong id="approval-approved-count">2</strong><small>Tự động cập nhật C03 Pipeline</small></article><article class="crm-kpi"><span>Tổng giá trị báo giá Team</span><strong>1,28 tỷ</strong><small>Trong hạn mức cho phép</small></article><article class="crm-kpi"><span>Doanh số tháng / Chỉ tiêu</span><strong>18 / 20</strong><small>2 cơ hội sắp chốt</small></article></section>' +
       '<section class="crm-panel"><div class="crm-toolbar"><div class="crm-tabs" id="approval-tabs"></div><span class="crm-spacer"></span><input id="approval-search" class="crm-search" type="search" placeholder="Tìm mã đơn, nhân sự, khách hàng…" aria-label="Tìm đơn hàng"><select id="approval-type" class="crm-select" aria-label="Lọc loại đơn"><option value="">Tất cả loại đơn</option><option>Báo giá</option><option>Chiết khấu</option><option>Hợp đồng</option><option>Công nợ</option></select></div><div class="crm-scroll"><table class="crm-approval-table"><thead><tr><th>MÃ ĐƠN</th><th>NHÂN SỰ</th><th>KHÁCH HÀNG</th><th>LOẠI ĐƠN</th><th>GIÁ TRỊ · NGÀY</th><th>TRẠNG THÁI</th><th>THAO TÁC (RBAC)</th></tr></thead><tbody id="approval-table-body"></tbody></table></div><div class="crm-approval-empty" id="approval-empty" hidden>Không có đơn phù hợp.</div></section>';
 
     function renderOrders() {
       var query = document.getElementById("approval-search").value.toLocaleLowerCase("vi");
       var type = document.getElementById("approval-type").value;
-      var visibleOrders = orders.filter(function (order) {
+      var roleCode = document.querySelector(".crm-role").value;
+      var canApprove = roleCode === "MGR" || roleCode === "DIR";
+      var scopedOrders = roleCode === "SALE"
+        ? orders.filter(function (order) { return order.name === currentUserName; })
+        : orders;
+      var visibleOrders = scopedOrders.filter(function (order) {
         var matchesFilter = filter === "all" || order.status === filter;
         var searchable = [order.id, order.name, order.employeeId, order.customer, order.type, order.value].join(" ").toLocaleLowerCase("vi");
         return matchesFilter && (!type || order.type === type) && searchable.indexOf(query) !== -1;
@@ -252,25 +258,31 @@
       var rows = visibleOrders.map(function (order) {
         var initialsText = initials(order.name);
         var statusClassName = order.status === "approved" ? "good" : order.status === "rejected" ? "bad" : "warn";
-        var actions = order.status === "pending"
+        var actions = order.status === "pending" && canApprove
           ? '<div class="crm-approval-actions"><button class="crm-approval-action approve" data-approval-action="approved" data-order-id="' + esc(order.id) + '">Duyệt</button><button class="crm-approval-action reject" data-approval-action="rejected" data-order-id="' + esc(order.id) + '">Từ chối</button></div>'
           : '<span class="crm-approval-view">Chỉ xem</span>';
         return '<tr><td class="crm-id">' + esc(order.id) + '</td><td><div class="crm-owner"><span class="crm-avatar crm-approval-avatar">' + esc(initialsText) + '</span><div><strong>' + esc(order.name) + '</strong><small>' + esc(order.employeeId) + '</small></div></div></td><td>' + esc(order.customer) + '</td><td><strong>' + esc(order.type) + '</strong></td><td>' + esc(order.value) + '</td><td><span class="crm-status ' + statusClassName + '">' + statusLabels[order.status] + '</span></td><td>' + actions + '</td></tr>';
       }).join("");
-      var counts = { all: orders.length, pending: 0, approved: 0, rejected: 0 };
-      orders.forEach(function (order) { counts[order.status] += 1; });
+      var counts = { all: scopedOrders.length, pending: 0, approved: 0, rejected: 0 };
+      scopedOrders.forEach(function (order) { counts[order.status] += 1; });
 
       document.getElementById("approval-table-body").innerHTML = rows;
       document.getElementById("approval-empty").hidden = visibleOrders.length > 0;
       document.getElementById("approval-pending-count").textContent = counts.pending;
       document.getElementById("approval-approved-count").textContent = counts.approved;
+      document.getElementById("approval-pending-label").textContent = roleCode === "SALE" ? "Đơn của tôi chờ duyệt" : roleCode === "DIR" ? "Đơn chờ phê duyệt" : "Đơn chờ tôi duyệt";
+      document.getElementById("approval-scope").textContent = roleCode === "SALE" ? "Phạm vi: Cá nhân" : roleCode === "DIR" ? "Phạm vi: Toàn công ty" : "Phạm vi: Nhóm Kinh doanh B2B";
+      document.getElementById("approval-all").disabled = !canApprove;
       document.getElementById("approval-tabs").innerHTML = [
         ["all", "Tất cả"], ["pending", "Chờ duyệt"], ["approved", "Đã duyệt"], ["rejected", "Từ chối"]
       ].map(function (item) {
         return '<button class="crm-tab' + (filter === item[0] ? " active" : "") + '" data-approval-filter="' + item[0] + '">' + item[1] + " (" + counts[item[0]] + ")</button>";
       }).join("");
       var badge = document.querySelector('.crm-nav[href="c04-orders.html"] .crm-nav-badge');
-      if (badge) badge.textContent = counts.pending;
+      if (badge) {
+        badge.textContent = canApprove ? counts.pending : "";
+        badge.hidden = !canApprove;
+      }
     }
 
     content.addEventListener("click", function (event) {
@@ -282,6 +294,8 @@
       }
       var actionButton = event.target.closest("[data-approval-action]");
       if (actionButton) {
+        var roleCode = document.querySelector(".crm-role").value;
+        if (roleCode !== "MGR" && roleCode !== "DIR") return;
         var order = orders.find(function (item) { return item.id === actionButton.dataset.orderId; });
         if (order && order.status === "pending") {
           order.status = actionButton.dataset.approvalAction;
@@ -290,6 +304,8 @@
         return;
       }
       if (event.target.closest("#approval-all")) {
+        var roleCode = document.querySelector(".crm-role").value;
+        if (roleCode !== "MGR" && roleCode !== "DIR") return;
         orders.forEach(function (order) {
           if (order.status === "pending") order.status = "approved";
         });
@@ -298,6 +314,7 @@
     });
     document.getElementById("approval-search").addEventListener("input", renderOrders);
     document.getElementById("approval-type").addEventListener("change", renderOrders);
+    document.querySelector(".crm-role").addEventListener("change", renderOrders);
     renderOrders();
   }
 
@@ -434,7 +451,7 @@
       nav += '<a class="crm-nav' + active + '" href="' + item[2] + '"><code>' + item[0] + "</code> " + item[1] + (badge ? " " + badge : "") + "</a>";
     });
     var currentTitle = page ? esc(page.title) : pageCode === "C00" ? "Dashboard" : pageCode === "C04" ? "C04 Báo giá & Đơn hàng" : pageCode === "C10" ? "Cài đặt & RBAC" : "KPI Doanh số";
-    app.innerHTML = '<aside class="crm-side"><div class="crm-brand"><div class="crm-logo">1C</div><div><strong>1Office · 1CRM</strong><small>C04 · Báo giá & Đơn hàng</small></div></div>' + nav + '</aside><main class="crm-main"><header class="crm-top"><div class="crm-crumb"><a href="index.html">1CRM</a> / <b>' + currentTitle + '</b></div><label class="crm-crumb">Vai trò: <select class="crm-role" aria-label="Vai trò"><option>SALE · Cá nhân</option><option selected>MGR · Nhóm kinh doanh</option><option>DIR · Toàn công ty</option></select></label></header><div class="crm-content" id="crm-content"></div></main>';
+    app.innerHTML = '<aside class="crm-side"><div class="crm-brand"><div class="crm-logo">1C</div><div><strong>1Office · 1CRM</strong><small>C04 · Báo giá & Đơn hàng</small></div></div>' + nav + '</aside><main class="crm-main"><header class="crm-top"><div class="crm-crumb"><a href="index.html">1CRM</a> / <b>' + currentTitle + '</b></div><label class="crm-crumb">Vai trò: <select class="crm-role" aria-label="Vai trò"><option value="SALE">SALE · Cá nhân</option><option value="MGR" selected>MGR · Nhóm kinh doanh</option><option value="DIR">DIR · Toàn công ty</option></select></label></header><div class="crm-content" id="crm-content"></div></main>';
     var style = document.createElement("style");
     style.textContent = styles;
     document.head.appendChild(style);
