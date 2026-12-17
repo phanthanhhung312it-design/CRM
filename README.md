@@ -1,14 +1,12 @@
-# 1CRM · Phác thảo Sitemap & Template
+# 1CRM · CRM Prototype
 
-Bản prototype front-end mô tả sitemap CRM, phạm vi phân quyền theo vai trò và các màn hình mẫu cho quy trình bán hàng, chăm sóc khách hàng và marketing.
+Bản prototype front-end gồm các màn hình CRM cho bán hàng, chăm sóc khách hàng, marketing, KPI, OKR, tích hợp và RBAC; vai trò và phạm vi quyền được mô phỏng trên giao diện.
 
-Các page còn lại dùng chung giao diện, có dữ liệu minh họa, KPI, tìm kiếm, lọc trạng thái và thao tác demo. Dữ liệu hiện chạy phía trình duyệt, chưa kết nối backend.
+Các page dùng chung giao diện, có dữ liệu minh họa, KPI, tìm kiếm, lọc và thao tác tạo, sửa, xóa bản ghi; các nghiệp vụ như duyệt báo giá, xử lý ticket và tạm dừng chiến dịch cũng có thể thao tác. Trình duyệt lưu thay đổi bằng `localStorage`; mỗi module có nút **Khôi phục mẫu**. Đây vẫn là prototype, chưa kết nối backend và dữ liệu chỉ có trên trình duyệt đang dùng.
 
 ## Chạy thử
 
-Mở [trang chủ](./index.html) hoặc [C00 Dashboard](./c00-dashboard.html) để vào CRM. Trang chủ tự chuyển đến Dashboard; sitemap cũ đã được bỏ. [C04](./c04-orders.html) là template được chọn để minh họa.
-
-
+Mở [trang chủ](./index.html) hoặc [C00 Dashboard](./c00-dashboard.html) để vào CRM. Trang chủ tự chuyển đến Dashboard. [C04](./c04-orders.html) là màn hình mẫu cho báo giá, đơn hàng và phê duyệt.
 
 ## Tệp chính
 
