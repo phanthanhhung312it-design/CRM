@@ -211,6 +211,13 @@
     });
   }
 
+  function prepareListPage(page) {
+    if (!page.defaultRows) page.defaultRows = cloneDemoData(page.rows);
+    page.rows = loadDemoData("rows:" + page.code, page.defaultRows, function (value) {
+      return isRecordList(value, page.defaultRows);
+    });
+  }
+
   function parseDemoNumber(value) {
     var normalized = String(value).replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, "");
     var number = Number(normalized);
@@ -285,7 +292,7 @@
         var type = field.type || "text";
         control = '<input name="' + esc(field.key) + '" type="' + type + '" value="' + esc(value) + '"' +
           (field.required && !readOnly ? " required" : "") +
-          (type === "number" ? ' min="' + (field.min == null ? 0 : field.min) + '"' + (field.max == null ? "" : ' max="' + field.max + '"') : "") +
+          (type === "number" ? ' min="' + (field.min == null ? 0 : field.min) + '"' + (field.max == null ? "" : ' max="' + field.max + '"') + ' step="' + (field.step || "any") + '"' : "") +
           (readOnly ? " readonly" : "") + ">";
       }
       return '<label class="crm-dialog-field">' + esc(field.label) + control + "</label>";
@@ -685,10 +692,27 @@
         return '<div class="crm-bar-col"><div class="crm-bar" style="height:' + item[1] + '%"></div><span>' + item[0] + "</span></div>";
       }).join("");
     }
-    var teams = [["Kinh doanh B2B", 92, "4,6 / 5 tỷ"], ["Kinh doanh SME", 78, "2,3 / 3 tỷ"], ["Khách hàng chiến lược", 67, "2 / 3 tỷ"]];
-    var teamHtml = teams.map(function (item) {
-      return '<div><div class="crm-funnel-row"><span>' + item[0] + "</span><strong>" + item[2] + '</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:' + item[1] + '%"></div></div></div>';
-    }).join("");
+    var defaultGoals = [
+      { team: "Kinh doanh B2B", actual: 4.6, target: 5 },
+      { team: "Kinh doanh SME", actual: 2.3, target: 3 },
+      { team: "Khách hàng chiến lược", actual: 2, target: 3 }
+    ];
+    var goals = loadDemoData("C07-goals", defaultGoals, function (value) {
+      return Array.isArray(value) && value.every(function (goal) {
+        return goal && typeof goal.team === "string" && goal.team.trim() &&
+          Number.isFinite(Number(goal.actual)) && Number(goal.actual) >= 0 &&
+          Number.isFinite(Number(goal.target)) && Number(goal.target) > 0;
+      });
+    });
+    function renderGoals() {
+      return goals.map(function (goal, index) {
+        var progress = Math.max(0, Math.min(100, Math.round(Number(goal.actual) / Number(goal.target) * 100)));
+        return '<div><div class="crm-funnel-row"><strong>' + esc(goal.team) + '</strong><span>' +
+          esc(Number(goal.actual).toLocaleString("vi-VN")) + " / " + esc(Number(goal.target).toLocaleString("vi-VN")) +
+          ' tỷ <button class="crm-row-action" data-goal-edit="' + index + '">Sửa</button> <button class="crm-row-delete" data-goal-delete="' + index + '">Xóa</button></span></div>' +
+          '<div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:' + progress + '%"></div></div></div>';
+      }).join("") || '<div class="crm-empty">Chưa có mục tiêu cho kỳ này.</div>';
+    }
     var ranking = [["Nguyễn Minh Anh", "2,45 tỷ"], ["Trần Quốc Bảo", "1,92 tỷ"], ["Lê Thu Hương", "1,68 tỷ"], ["Phạm Đức Long", "1,24 tỷ"]];
     var rankingHtml = ranking.map(function (item, index) {
       return '<div class="crm-report-item"><div><strong>' + (index + 1) + ". " + item[0] + "</strong><small>Doanh số ghi nhận kỳ này</small></div><strong>" + item[1] + "</strong></div>";
@@ -696,7 +720,7 @@
     document.getElementById("crm-content").innerHTML =
       '<section class="crm-heading"><div><h1>KPI Doanh số<span class="crm-code">C07</span></h1><p>Theo dõi doanh thu thực đạt, mức hoàn thành chỉ tiêu và hiệu suất theo nhóm kinh doanh.</p></div><select class="crm-role" id="report-period" aria-label="Kỳ báo cáo"><option value="month">Tháng 12/2026</option><option value="quarter">Quý 4/2026</option><option value="year">Năm 2026</option></select></section>' +
       '<section class="crm-kpis"><article class="crm-kpi"><span>Doanh thu thực đạt</span><strong id="kpi-revenue">6,84 tỷ</strong><small>↑ 16% so với kỳ trước</small></article><article class="crm-kpi"><span>Hoàn thành chỉ tiêu</span><strong id="kpi-attainment">82%</strong><small id="kpi-target">8,2 / 10 tỷ đồng</small></article><article class="crm-kpi"><span>Lợi nhuận gộp</span><strong id="kpi-margin">1,97 tỷ</strong><small>Biên lợi nhuận 28,8%</small></article><article class="crm-kpi"><span>Tỷ lệ thắng cơ hội</span><strong id="kpi-win">24%</strong><small>↑ 3 điểm phần trăm</small></article></section>' +
-      '<div class="crm-reports"><section class="crm-report-card"><h3 id="report-chart-title">Doanh thu theo tháng · tỷ đồng</h3><div class="crm-bars" id="report-chart">' + renderBars("month") + '</div></section><section class="crm-report-card"><h3>Hoàn thành chỉ tiêu theo nhóm</h3><div class="crm-funnel">' + teamHtml + '</div></section><section class="crm-report-card"><h3>Top nhân viên theo doanh số</h3><div class="crm-report-list">' + rankingHtml + '</div></section><section class="crm-report-card"><h3>Cần chú ý</h3><div class="crm-report-list"><div class="crm-report-item"><div><strong>14 cơ hội sắp đến hạn</strong><small>Cập nhật kế hoạch chốt trong 7 ngày tới</small></div><span class="crm-status warn">Theo dõi</span></div><div class="crm-report-item"><div><strong>3 nhóm dưới 70% chỉ tiêu</strong><small>Rà soát pipeline và kế hoạch bán hàng</small></div><span class="crm-status bad">Cảnh báo</span></div><div class="crm-report-item"><div><strong>22 khách hàng giảm tương tác</strong><small>Chưa có hoạt động chăm sóc trong 30 ngày</small></div><span class="crm-status warn">Chăm sóc</span></div></div></section></div>';
+      '<div class="crm-reports"><section class="crm-report-card"><h3 id="report-chart-title">Doanh thu theo tháng · tỷ đồng</h3><div class="crm-bars" id="report-chart">' + renderBars("month") + '</div></section><section class="crm-report-card"><div class="crm-section-title"><h3>Hoàn thành chỉ tiêu theo nhóm</h3><div class="crm-heading-actions"><button class="crm-btn primary" id="goal-create">+ Tạo mục tiêu</button><button class="crm-btn" id="goal-reset">Khôi phục mẫu</button></div></div><div class="crm-funnel" id="report-goals">' + renderGoals() + '</div></section><section class="crm-report-card"><h3>Top nhân viên theo doanh số</h3><div class="crm-report-list">' + rankingHtml + '</div></section><section class="crm-report-card"><h3>Cần chú ý</h3><div class="crm-report-list"><div class="crm-report-item"><div><strong>14 cơ hội sắp đến hạn</strong><small>Cập nhật kế hoạch chốt trong 7 ngày tới</small></div><span class="crm-status warn">Theo dõi</span></div><div class="crm-report-item"><div><strong>3 nhóm dưới 70% chỉ tiêu</strong><small>Rà soát pipeline và kế hoạch bán hàng</small></div><span class="crm-status bad">Cảnh báo</span></div><div class="crm-report-item"><div><strong>22 khách hàng giảm tương tác</strong><small>Chưa có hoạt động chăm sóc trong 30 ngày</small></div><span class="crm-status warn">Chăm sóc</span></div></div></section></div>';
     var periodValues = {
       month: ["6,84 tỷ", "82%", "1,97 tỷ", "24%", "8,2 / 10 tỷ đồng"],
       quarter: ["18,6 tỷ", "91%", "5,42 tỷ", "27%", "27,3 / 30 tỷ đồng"],
@@ -724,6 +748,57 @@
       updateReportPeriod(this.value);
       saveDemoData("C07-period", this.value);
     });
+    document.getElementById("crm-content").addEventListener("click", function (event) {
+      if (event.target.closest("#goal-create")) {
+        openRecordDialog("Tạo mục tiêu doanh số", [
+          { key: "team", label: "Nhóm kinh doanh", required: true },
+          { key: "actual", label: "Thực đạt (tỷ đồng)", type: "number", min: 0, required: true },
+          { key: "target", label: "Chỉ tiêu (tỷ đồng)", type: "number", min: 0.01, required: true }
+        ], { team: "", actual: 0, target: 1 }, "Tạo mục tiêu", function (values) {
+          goals.push({ team: values.team.trim(), actual: Number(values.actual), target: Number(values.target) });
+          renderGoalsIntoPage();
+          if (saveDemoData("C07-goals", goals)) showToast("Đã tạo mục tiêu cho " + values.team + ".");
+        });
+        return;
+      }
+      var editGoalButton = event.target.closest("[data-goal-edit]");
+      if (editGoalButton) {
+        var goalIndex = Number(editGoalButton.dataset.goalEdit);
+        var goal = goals[goalIndex];
+        if (!goal) return;
+        openRecordDialog("Cập nhật mục tiêu doanh số", [
+          { key: "team", label: "Nhóm kinh doanh", required: true },
+          { key: "actual", label: "Thực đạt (tỷ đồng)", type: "number", min: 0, required: true },
+          { key: "target", label: "Chỉ tiêu (tỷ đồng)", type: "number", min: 0.01, required: true }
+        ], goal, "Lưu thay đổi", function (values) {
+          goal.team = values.team.trim();
+          goal.actual = Number(values.actual);
+          goal.target = Number(values.target);
+          renderGoalsIntoPage();
+          if (saveDemoData("C07-goals", goals)) showToast("Đã cập nhật mục tiêu cho " + goal.team + ".");
+        });
+        return;
+      }
+      var deleteGoalButton = event.target.closest("[data-goal-delete]");
+      if (deleteGoalButton) {
+        var deleteIndex = Number(deleteGoalButton.dataset.goalDelete);
+        var deleteGoal = goals[deleteIndex];
+        if (!deleteGoal || !resetConfirmed("Xóa mục tiêu của nhóm " + deleteGoal.team + "?")) return;
+        goals.splice(deleteIndex, 1);
+        renderGoalsIntoPage();
+        if (saveDemoData("C07-goals", goals)) showToast("Đã xóa mục tiêu của nhóm " + deleteGoal.team + ".");
+        return;
+      }
+      if (event.target.closest("#goal-reset")) {
+        if (!resetConfirmed("Khôi phục các mục tiêu doanh số mẫu?")) return;
+        goals = cloneDemoData(defaultGoals);
+        renderGoalsIntoPage();
+        if (removeDemoData("C07-goals")) showToast("Đã khôi phục mục tiêu mẫu C07.");
+      }
+    });
+    function renderGoalsIntoPage() {
+      document.getElementById("report-goals").innerHTML = renderGoals();
+    }
   }
 
   function renderAccessControl() {
@@ -954,9 +1029,24 @@
       return '<div class="crm-report-item"><div><strong>' + esc(item[0]) + "</strong><small>" + esc(item[1]) + '</small></div><small>' + esc(item[2]) + "</small></div>";
     }).join("");
     document.getElementById("crm-content").innerHTML =
-      '<section class="crm-heading"><div><h1>Xin chào, Minh Anh <span class="crm-code">C00-02</span></h1><p>Tổng quan hoạt động kinh doanh và các việc cần ưu tiên hôm nay.</p></div><a class="crm-btn primary" href="c01-leads.html">+ Tạo lead</a></section>' +
+      '<section class="crm-heading"><div><h1>Xin chào, Minh Anh <span class="crm-code">C00-02</span></h1><p>Tổng quan hoạt động kinh doanh và các việc cần ưu tiên hôm nay.</p></div><button class="crm-btn primary" id="dashboard-create-lead">+ Tạo lead</button></section>' +
       '<section class="crm-kpis"><article class="crm-kpi"><span>Doanh số tháng</span><strong>1,64 tỷ</strong><small>82% chỉ tiêu · ↑ 12%</small></article><article class="crm-kpi"><span>Cơ hội đang mở</span><strong>42</strong><small>8 cơ hội cần theo dõi</small></article><article class="crm-kpi"><span>Lead mới tuần này</span><strong>26</strong><small>9 lead chưa liên hệ</small></article><article class="crm-kpi"><span>Việc cần xử lý</span><strong>7</strong><small>2 báo giá chờ phê duyệt</small></article></section>' +
       '<div class="crm-reports"><section class="crm-report-card"><h3>Pipeline theo giai đoạn</h3><div class="crm-funnel"><div><div class="crm-funnel-row"><span>Khám phá</span><strong>14 · 2,1 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:82%"></div></div></div><div><div class="crm-funnel-row"><span>Đề xuất</span><strong>12 · 2,8 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:67%"></div></div></div><div><div class="crm-funnel-row"><span>Đàm phán</span><strong>9 · 2,4 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:49%"></div></div></div><div><div class="crm-funnel-row"><span>Chốt thành công</span><strong>7 · 1,3 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:35%"></div></div></div></div><div class="crm-section-title"><span>Phân tích nhanh theo giá trị cơ hội</span><a href="c03-pipeline.html">Mở pipeline →</a></div></section><section class="crm-report-card"><h3>Hoạt động gần đây</h3><div class="crm-report-list">' + activityHtml + '</div></section><section class="crm-report-card"><h3>Việc cần ưu tiên</h3><div class="crm-report-list"><div class="crm-report-item"><div><strong>Phê duyệt 2 báo giá</strong><small>Đang chờ xử lý trong nhóm</small></div><a href="c04-orders.html">Xem</a></div><div class="crm-report-item"><div><strong>Liên hệ 9 lead mới</strong><small>Chưa có hoạt động chăm sóc</small></div><a href="c01-leads.html">Xem</a></div><div class="crm-report-item"><div><strong>Phản hồi 3 ticket</strong><small>Sắp đến hạn SLA</small></div><a href="c05-support.html">Xem</a></div></div></section><section class="crm-report-card"><h3>Lối tắt</h3><div class="crm-report-list"><div class="crm-report-item"><strong>Quản lý khách hàng</strong><a href="c02-customers.html">Mở danh sách →</a></div><div class="crm-report-item"><strong>Chiến dịch Marketing</strong><a href="c06-marketing.html">Theo dõi →</a></div><div class="crm-report-item"><strong>Báo cáo doanh số</strong><a href="c07-reports.html">Xem báo cáo →</a></div></div></section></div>';
+      '<div class="crm-reports"><section class="crm-report-card"><h3>Pipeline theo giai đoạn</h3><div class="crm-funnel"><div><div class="crm-funnel-row"><span>Khám phá</span><strong>14 · 2,1 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:82%"></div></div></div><div><div class="crm-funnel-row"><span>Đề xuất</span><strong>12 · 2,8 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:67%"></div></div></div><div><div class="crm-funnel-row"><span>Đàm phán</span><strong>9 · 2,4 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:49%"></div></div></div><div><div class="crm-funnel-row"><span>Chốt thành công</span><strong>7 · 1,3 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:35%"></div></div></div></div><div class="crm-section-title"><span>Phân tích nhanh theo giá trị cơ hội</span><a href="c03-pipeline.html">Mở pipeline →</a></div></section><section class="crm-report-card"><h3>Hoạt động gần đây</h3><div class="crm-report-list">' + activityHtml + '</div></section><section class="crm-report-card"><h3>Việc cần ưu tiên</h3><div class="crm-report-list"><div class="crm-report-item"><div><strong>Phê duyệt 2 báo giá</strong><small>Đang chờ xử lý trong nhóm</small></div><a href="c04-orders.html">Xem</a></div><div class="crm-report-item"><div><strong>Liên hệ 9 lead mới</strong><small>Chưa có hoạt động chăm sóc</small></div><a href="c01-leads.html">Xem</a></div><div class="crm-report-item"><div><strong>Phản hồi 3 ticket</strong><small>Sắp đến hạn SLA</small></div><a href="c05-support.html">Xem</a></div></div></section><section class="crm-report-card"><h3>Lối tắt</h3><div class="crm-report-list"><div class="crm-report-item"><strong>Quản lý khách hàng</strong><a href="c02-customers.html">Mở danh sách →</a></div><div class="crm-report-item"><strong>Chiến dịch Marketing</strong><a href="c06-marketing.html">Theo dõi →</a></div><div class="crm-report-item"><strong>Báo cáo doanh số</strong><a href="c07-reports.html">Xem báo cáo →</a></div></div></section></div>';
+    var leadPage = pages.C01;
+    prepareListPage(leadPage);
+    document.getElementById("dashboard-create-lead").addEventListener("click", function () {
+      var newLead = {};
+      leadPage.columns.forEach(function (column) { newLead[column[0]] = ""; });
+      openRecordDialog("Tạo lead mới", recordFields(leadPage, newLead, true), newLead, "Tạo lead", function (values) {
+        leadPage.columns.forEach(function (column) {
+          var key = column[0];
+          newLead[key] = typeof leadPage.defaultRows[0][key] === "number" ? Number(values[key]) || 0 : values[key];
+        });
+        leadPage.rows.unshift(newLead);
+        if (saveDemoData("rows:C01", leadPage.rows)) showToast("Đã tạo lead " + newLead.lead + ".");
+      });
+    });
   }
 
   function showToast(message) {

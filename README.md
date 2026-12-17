@@ -2,7 +2,7 @@
 
 Bản prototype front-end gồm các màn hình CRM cho bán hàng, chăm sóc khách hàng, marketing, KPI, OKR, tích hợp và RBAC; vai trò và phạm vi quyền được mô phỏng trên giao diện.
 
-Các page dùng chung giao diện, có dữ liệu minh họa, KPI, tìm kiếm, lọc và thao tác tạo, sửa, xóa bản ghi; các nghiệp vụ như duyệt báo giá, xử lý ticket và tạm dừng chiến dịch cũng có thể thao tác. Trình duyệt lưu thay đổi bằng `localStorage`; mỗi module có nút **Khôi phục mẫu**. Đây vẫn là prototype, chưa kết nối backend và dữ liệu chỉ có trên trình duyệt đang dùng.
+Các page dùng chung giao diện, có dữ liệu minh họa, KPI, tìm kiếm, lọc và thao tác tạo, sửa, xóa bản ghi; các nghiệp vụ như duyệt báo giá, xử lý ticket và tạm dừng chiến dịch cũng có thể thao tác. Dashboard hỗ trợ tạo nhanh Lead; C07 hỗ trợ quản lý mục tiêu theo nhóm. Trình duyệt lưu thay đổi bằng `localStorage`; mỗi module có nút **Khôi phục mẫu**. Đây vẫn là prototype, chưa kết nối backend và dữ liệu chỉ có trên trình duyệt đang dùng.
 
 ## Chạy thử
 
