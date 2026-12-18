@@ -225,6 +225,14 @@
     });
   }
 
+  function updateQuoteOrderBadge(pendingCount, roleCode) {
+    var badge = document.querySelector('.crm-nav[href="c04-orders.html"] .crm-nav-badge');
+    if (!badge) return;
+    var canApprove = roleCode === "MGR" || roleCode === "DIR";
+    badge.textContent = canApprove ? formatDemoCount(pendingCount) : "";
+    badge.hidden = !canApprove;
+  }
+
   function loadDashboardActivities() {
     try {
       var stored = window.localStorage.getItem("C00-activities");
@@ -723,11 +731,7 @@
       ].map(function (item) {
         return '<button class="crm-tab' + (filter === item[0] ? " active" : "") + '" data-approval-filter="' + item[0] + '">' + item[1] + " (" + counts[item[0]] + ")</button>";
       }).join("");
-      var badge = document.querySelector('.crm-nav[href="c04-orders.html"] .crm-nav-badge');
-      if (badge) {
-        badge.textContent = canApprove ? counts.pending : "";
-        badge.hidden = !canApprove;
-      }
+      updateQuoteOrderBadge(counts.pending, roleCode);
     }
 
     content.addEventListener("click", function (event) {
@@ -1198,8 +1202,9 @@
     });
   }
 
-  function renderDashboard() {
+  function renderDashboard(quoteOrders) {
     var leadPage = pages.C01;
+    var dashboardOrders = quoteOrders || loadDemoData("C04", defaultQuoteOrders(), isQuoteOrderList);
     ["C01", "C02", "C03", "C05"].forEach(function (code) { prepareListPage(pages[code]); });
     document.getElementById("crm-content").innerHTML =
       '<section class="crm-heading"><div><h1>Xin chào, Minh Anh <span class="crm-code">C00-02</span></h1><p>Tổng quan hoạt động kinh doanh và các việc cần ưu tiên hôm nay.</p></div><button class="crm-btn primary" id="dashboard-create-lead">+ Tạo lead</button></section>' +
@@ -1231,7 +1236,7 @@
       var customers = records("C02", "account");
       var opportunities = records("C03", "opportunity").filter(function (row) { return typeof row.stage === "string"; });
       var tickets = records("C05", "ticket").filter(function (row) { return typeof row.status === "string"; });
-      var orders = loadDemoData("C04", defaultQuoteOrders(), isQuoteOrderList);
+      var orders = dashboardOrders;
       var newLeads = leads.filter(function (row) { return row.status === "Mới"; });
       var openOpportunities = opportunities.filter(function (row) {
         return row.stage !== "Thắng" && row.stage !== "Thua";
@@ -1441,7 +1446,7 @@
         nav += '<div class="crm-group">' + activeGroup + "</div>";
       }
       var active = item[0] === pageCode || (pageCode === "C00" && item[0] === "C00-02") ? " active" : "";
-      var badge = item[0] === "C04" ? '<span class="crm-nav-badge">2</span>' : "";
+      var badge = item[0] === "C04" ? '<span class="crm-nav-badge" hidden></span>' : "";
       nav += '<a class="crm-nav' + active + '" href="' + item[2] + '"><code>' + item[0] + "</code> " + item[1] + (badge ? " " + badge : "") + "</a>";
     });
     var currentTitle = page ? esc(page.title) : pageCode === "C00" ? "Dashboard" : pageCode === "C04" ? "Báo giá & Đơn hàng" : pageCode === "C10" ? "Cài đặt & Phân quyền" : "KPI Doanh số";
@@ -1454,9 +1459,19 @@
       return value === "SALE" || value === "MGR" || value === "DIR";
     });
     roleSelect.value = activeRole;
-    roleSelect.addEventListener("change", function () { saveDemoData("active-role", this.value); });
+    var quoteOrdersForBadge = pageCode === "C04"
+      ? null
+      : loadDemoData("C04", defaultQuoteOrders(), isQuoteOrderList);
+    var pendingQuoteCountForBadge = quoteOrdersForBadge
+      ? quoteOrdersForBadge.filter(function (order) { return order.status === "pending"; }).length
+      : 0;
+    if (quoteOrdersForBadge) updateQuoteOrderBadge(pendingQuoteCountForBadge, roleSelect.value);
+    roleSelect.addEventListener("change", function () {
+      saveDemoData("active-role", this.value);
+      if (quoteOrdersForBadge) updateQuoteOrderBadge(pendingQuoteCountForBadge, this.value);
+    });
     if (page) renderListPage(page);
-    else if (pageCode === "C00") renderDashboard();
+    else if (pageCode === "C00") renderDashboard(quoteOrdersForBadge);
     else if (pageCode === "C04") renderQuotesOrders();
     else if (pageCode === "C10") renderAccessControl();
     else renderReports();
