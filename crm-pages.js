@@ -139,8 +139,11 @@
     .crm-progress{display:flex;align-items:center;gap:8px;min-width:110px}.crm-progress-track{height:7px;flex:1;border-radius:99px;background:#edf1f7;overflow:hidden}.crm-progress-fill{height:100%;border-radius:inherit;background:var(--primary)}.crm-progress strong{font-size:12px}
     .crm-role-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.crm-role-card{padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.crm-role-card strong{display:block;margin-bottom:4px}.crm-role-card small{color:var(--muted)}.crm-permission{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:700;white-space:nowrap}.crm-permission.team{background:var(--amber-soft);color:var(--amber)}.crm-permission.own{background:var(--soft);color:var(--primary)}.crm-permission.none{background:#f1f3f6;color:var(--muted)}
     .crm-approval-heading-actions{display:flex;flex-wrap:wrap;gap:8px}.crm-approval-table{min-width:860px}.crm-approval-table .crm-owner small{display:block;color:var(--muted);font-size:12px}.crm-approval-avatar{width:40px;height:40px;font-size:13px}.crm-approval-actions{display:flex;gap:8px;white-space:nowrap}.crm-approval-action{padding:6px 12px;border:0;border-radius:8px;font:600 13px inherit;cursor:pointer}.crm-approval-action.approve{background:var(--green-soft);color:var(--green)}.crm-approval-action.reject{background:var(--red-soft);color:var(--red)}.crm-approval-view{color:var(--muted);font-size:13px}.crm-approval-empty{padding:28px;text-align:center;color:var(--muted)}
+    .crm-dashboard-shortcuts{display:flex;flex-wrap:wrap;gap:8px}.crm-dashboard-activity-time{flex-shrink:0;color:var(--muted);font-size:12px}
+    .crm-dashboard-activity-link,.crm-dashboard-priority-link{color:inherit;text-decoration:none}.crm-dashboard-activity-link:hover,.crm-dashboard-priority-link:hover{background:var(--soft)}.crm-dashboard-activity-link:focus-visible,.crm-dashboard-priority-link:focus-visible{outline:2px solid #78aef8;outline-offset:2px}.crm-dashboard-activity-link>div{min-width:0;flex:1}.crm-dashboard-activity-link small{overflow-wrap:anywhere}.crm-dashboard-priority-link{align-items:flex-start}.crm-dashboard-priority-copy{min-width:0;flex:1}.crm-dashboard-priority-copy strong{display:block}.crm-dashboard-priority-copy small{line-height:1.45;overflow-wrap:anywhere}.crm-dashboard-priority-summary{color:var(--muted);font-size:12px}.crm-dashboard-kpis .crm-kpi strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .crm-dashboard-pipeline-link{display:block;color:inherit;text-decoration:none}.crm-dashboard-pipeline-link:focus-visible{outline:3px solid #78aef8;outline-offset:3px}.crm-dashboard-pipeline-cta{color:var(--primary);font-weight:600;white-space:nowrap}
     @media(max-width:1000px){.crm-app{grid-template-columns:1fr}.crm-side{display:none}.crm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-role-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-content{padding:18px}.crm-reports{grid-template-columns:1fr}}
-    @media(max-width:600px){.crm-top{padding:12px 16px}.crm-content{padding:14px}.crm-heading{display:block;padding:18px}.crm-heading-actions{margin-top:14px}.crm-heading-actions .crm-btn{margin:0}.crm-heading .crm-btn{margin-top:14px}.crm-approval-heading-actions{margin-top:12px}.crm-approval-heading-actions .crm-btn{margin:0}.crm-kpis{grid-template-columns:1fr 1fr;gap:9px}.crm-kpi{padding:13px}.crm-kpi strong{font-size:22px}.crm-search{min-width:100%}.crm-spacer{display:none}.crm-toolbar{align-items:stretch}.crm-role{max-width:180px}.crm-crumb{font-size:12px}.crm-dialog-fields{grid-template-columns:1fr}}
+    @media(max-width:600px){.crm-top{padding:12px 16px}.crm-content{padding:14px}.crm-heading{display:block;padding:18px}.crm-heading-actions{margin-top:14px}.crm-heading-actions .crm-btn{margin:0}.crm-heading .crm-btn{margin-top:14px}.crm-approval-heading-actions{margin-top:12px}.crm-approval-heading-actions .crm-btn{margin:0}.crm-kpis{grid-template-columns:1fr 1fr;gap:9px}.crm-dashboard-kpis{grid-template-columns:1fr}.crm-kpi{padding:13px}.crm-kpi strong{font-size:22px}.crm-search{min-width:100%}.crm-spacer{display:none}.crm-toolbar{align-items:stretch}.crm-role{max-width:180px}.crm-crumb{font-size:12px}.crm-dialog-fields{grid-template-columns:1fr}}
   `;
 
   function esc(value) {
@@ -203,6 +206,101 @@
     }
   }
 
+  function defaultQuoteOrders() {
+    return [
+      { id: "BG-2612-01", name: "Nguyễn Minh Anh", employeeId: "NV0102", customer: "Công ty Hoàng Long", type: "Báo giá", value: "245.000.000 đ · 16/12/2026", status: "pending" },
+      { id: "BG-2612-02", name: "Trần Quốc Bảo", employeeId: "NV0118", customer: "Tập đoàn An Phát", type: "Chiết khấu", value: "Giảm 12% · 14/12/2026", status: "pending" },
+      { id: "BG-2612-03", name: "Lê Thu Hương", employeeId: "NV0145", customer: "Thiết bị Minh Châu", type: "Hợp đồng", value: "580.000.000 đ · 12/12/2026", status: "approved" },
+      { id: "BG-2612-04", name: "Phạm Đức Long", employeeId: "NV0131", customer: "Vận tải Sao Việt", type: "Công nợ", value: "Gia hạn 15 ngày · 10/12/2026", status: "approved" }
+    ];
+  }
+
+  function isQuoteOrderList(value) {
+    var validStatuses = ["pending", "approved", "rejected"];
+    return Array.isArray(value) && value.every(function (order) {
+      return order && typeof order.id === "string" && typeof order.name === "string" &&
+        typeof order.employeeId === "string" && typeof order.customer === "string" &&
+        typeof order.type === "string" && typeof order.value === "string" &&
+        validStatuses.indexOf(order.status) !== -1;
+    });
+  }
+
+  function loadDashboardActivities() {
+    try {
+      var stored = window.localStorage.getItem("C00-activities");
+      if (stored === null) return [];
+      var activities = JSON.parse(stored);
+      var valid = Array.isArray(activities) && activities.every(function (activity) {
+        return activity && typeof activity.actor === "string" && typeof activity.message === "string" &&
+          typeof activity.timestamp === "string" && Number.isFinite(Date.parse(activity.timestamp));
+      });
+      if (!valid) {
+        showToast("Nhật ký C00-activities không hợp lệ; không ghi đè dữ liệu hiện có.");
+        return null;
+      }
+      return activities.sort(function (a, b) { return Date.parse(b.timestamp) - Date.parse(a.timestamp); });
+    } catch (error) {
+      showToast("Không thể đọc nhật ký C00-activities: " + error.message);
+      return null;
+    }
+  }
+
+  function saveDashboardActivities(activities) {
+    try {
+      window.localStorage.setItem("C00-activities", JSON.stringify(activities));
+      return true;
+    } catch (error) {
+      showToast("Không thể lưu nhật ký C00-activities: " + error.message);
+      return false;
+    }
+  }
+
+  function currentActivityActor() {
+    var roleSelect = document.querySelector(".crm-top .crm-role");
+    var role = roleSelect ? roleSelect.value : "MGR";
+    return role === "SALE" ? "SALE · Cá nhân" : role === "DIR" ? "DIR · Toàn công ty" : "MGR · Nhóm kinh doanh";
+  }
+
+  function recordDashboardActivity(message) {
+    var activities = loadDashboardActivities();
+    if (!activities) return false;
+    activities.unshift({
+      actor: currentActivityActor(),
+      message: message,
+      timestamp: new Date().toISOString()
+    });
+    activities.sort(function (a, b) { return Date.parse(b.timestamp) - Date.parse(a.timestamp); });
+    return saveDashboardActivities(activities);
+  }
+
+  function recordPageActivity(page, action, row) {
+    var labels = { C01: "Lead", C02: "khách hàng", C03: "cơ hội", C05: "ticket" };
+    if (!labels[page.code]) return;
+    var key = page.columns[0][0];
+    recordDashboardActivity(action + " " + labels[page.code] + " " + (row[key] || "(không tên)"));
+  }
+
+  function dashboardActivityModule(message) {
+    var modules = [
+      { pattern: /^(?:Tạo|Cập nhật|Xóa)\s+Lead(?:\s|$)/i, code: "C01", label: "Lead", href: "c01-leads.html" },
+      { pattern: /^(?:Tạo|Cập nhật|Xóa)\s+khách hàng(?:\s|$)/i, code: "C02", label: "Khách hàng", href: "c02-customers.html" },
+      { pattern: /^(?:Tạo|Cập nhật|Xóa)\s+cơ hội(?:\s|$)/i, code: "C03", label: "Cơ hội", href: "c03-pipeline.html" },
+      { pattern: /^(?:Tạo|Cập nhật|Xóa)\s+ticket(?:\s|$)/i, code: "C05", label: "Ticket", href: "c05-support.html" },
+      { pattern: /^(?:Tạo|Cập nhật|Xóa|Duyệt|Từ chối)\s+báo giá(?:\s|$)/i, code: "C04", label: "Báo giá", href: "c04-orders.html" }
+    ];
+    for (var index = 0; index < modules.length; index += 1) {
+      if (modules[index].pattern.test(message)) return modules[index];
+    }
+    return null;
+  }
+
+  function formatActivityTime(timestamp) {
+    return new Date(timestamp).toLocaleString("vi-VN", {
+      day: "2-digit", month: "2-digit", year: "numeric",
+      hour: "2-digit", minute: "2-digit"
+    });
+  }
+
   function isRecordList(value, template) {
     var keys = Object.keys(template[0] || {});
     return Array.isArray(value) && value.every(function (row) {
@@ -220,8 +318,70 @@
 
   function parseDemoNumber(value) {
     var normalized = String(value).replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, "");
+    if (!/\d/.test(normalized)) return null;
     var number = Number(normalized);
     return Number.isFinite(number) ? number : null;
+  }
+
+  function parsePipelineValue(value) {
+    if (typeof value !== "string") return null;
+    var amountMatch = value.trim().match(/^(\d[\d.,]*)\s*(tỷ|triệu)$/i);
+    if (amountMatch) {
+      var amount = parseDemoNumber(amountMatch[1]);
+      if (amount === null || amount <= 0) return null;
+      return /tỷ/i.test(amountMatch[2]) ? amount : amount / 1000;
+    }
+    var currencyMatch = value.trim().match(/^(\d[\d.,]*)\s*(?:đ|₫|vnd)$/i);
+    if (!currencyMatch) return null;
+    var currencyAmount = parseDemoNumber(currencyMatch[1]);
+    return currencyAmount !== null && currencyAmount > 0 ? currencyAmount / 1000000000 : null;
+  }
+
+  function parseApprovedQuoteAmount(value, month, year) {
+    if (typeof value !== "string") return null;
+    var dateMatch = value.match(/·\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/);
+    if (!dateMatch) return null;
+    var quoteDate = parseDashboardDate(dateMatch[1] + "/" + dateMatch[2] + "/" + dateMatch[3]);
+    if (!quoteDate || quoteDate.getDate() !== Number(dateMatch[1]) ||
+        quoteDate.getMonth() !== Number(dateMatch[2]) - 1 || quoteDate.getFullYear() !== Number(dateMatch[3]) ||
+        quoteDate.getMonth() !== month || quoteDate.getFullYear() !== year) return null;
+
+    var amountText = value.slice(0, dateMatch.index).trim();
+    var unitMatch = amountText.match(/(\d[\d.,]*)\s*(tỷ|triệu)(?=\s|$)/i);
+    if (unitMatch) {
+      var unitAmount = parseDemoNumber(unitMatch[1]);
+      if (unitAmount === null || unitAmount <= 0) return null;
+      return unitAmount * (/tỷ/i.test(unitMatch[2]) ? 1000000000 : 1000000);
+    }
+
+    var currencyMatch = amountText.match(/(\d[\d.,]*)\s*(?:đ|₫|vnd)(?=\s|$)/i);
+    if (!currencyMatch) return null;
+    var currencyAmount = parseDemoNumber(currencyMatch[1]);
+    return currencyAmount !== null && currencyAmount > 0 ? currencyAmount : null;
+  }
+
+  function formatDashboardCurrency(value) {
+    if (!Number.isFinite(value) || value <= 0) return "0 đ";
+    if (value >= 1000000000) {
+      return (value / 1000000000).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " tỷ";
+    }
+    if (value >= 1000000) {
+      return (value / 1000000).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " triệu";
+    }
+    return Math.round(value).toLocaleString("vi-VN") + " đ";
+  }
+
+  function formatPipelineValue(value) {
+    return Number(value || 0).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " tỷ";
+  }
+
+  function parseDashboardDate(value) {
+    var text = String(value == null ? "" : value).trim();
+    var match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    var date;
+    if (match) date = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]));
+    else date = new Date(text);
+    return Number.isFinite(date.getTime()) ? date : null;
   }
 
   function formatDemoCount(value) {
@@ -425,7 +585,10 @@
         if (!resetConfirmed("Xóa bản ghi \"" + deleteName + "\" khỏi " + page.title + "?")) return;
         page.rows.splice(deleteIndex, 1);
         renderTable(page);
-        if (saveDemoData("rows:" + page.code, page.rows)) showToast("Đã xóa bản ghi " + deleteName + ".");
+        if (saveDemoData("rows:" + page.code, page.rows)) {
+          recordPageActivity(page, "Xóa", deleteRow);
+          showToast("Đã xóa bản ghi " + deleteName + ".");
+        }
         return;
       }
       var action = event.target.closest(".crm-row-action");
@@ -438,14 +601,20 @@
               row[key] = typeof row[key] === "number" ? Number(updatedRow[key]) : updatedRow[key];
             });
             renderTable(page);
-            if (saveDemoData("rows:" + page.code, page.rows)) showToast("Đã cập nhật " + row[page.columns[0][0]] + ".");
+            if (saveDemoData("rows:" + page.code, page.rows)) {
+              recordPageActivity(page, "Cập nhật", row);
+              showToast("Đã cập nhật " + row[page.columns[0][0]] + ".");
+            }
           });
           return;
         }
         if (page.code === "C05" && row.status !== "Đã giải quyết") {
           row.status = "Đã giải quyết";
           renderTable(page);
-          if (saveDemoData("rows:" + page.code, page.rows)) showToast("Ticket " + row.ticket + " đã được giải quyết.");
+          if (saveDemoData("rows:" + page.code, page.rows)) {
+            recordPageActivity(page, "Cập nhật", row);
+            showToast("Ticket " + row.ticket + " đã được giải quyết.");
+          }
           return;
         }
         if (page.code === "C06" && row.status === "Đang chạy") {
@@ -469,7 +638,10 @@
             row[key] = typeof row[key] === "number" ? Number(updatedRow[key]) : updatedRow[key];
           });
           renderTable(page);
-          if (saveDemoData("rows:" + page.code, page.rows)) showToast("Đã cập nhật " + row[page.columns[0][0]] + ".");
+          if (saveDemoData("rows:" + page.code, page.rows)) {
+            recordPageActivity(page, "Cập nhật", row);
+            showToast("Đã cập nhật " + row[page.columns[0][0]] + ".");
+          }
         });
         return;
       }
@@ -485,29 +657,20 @@
           document.querySelectorAll(".crm-tab").forEach(function (tab) { tab.classList.toggle("active", tab.dataset.filter === "all"); });
           document.getElementById("crm-search").value = "";
           renderTable(page);
-          if (saveDemoData("rows:" + page.code, page.rows)) showToast("Đã tạo bản ghi mới trong " + page.title + ".");
+          if (saveDemoData("rows:" + page.code, page.rows)) {
+            recordPageActivity(page, "Tạo", createdRow);
+            showToast("Đã tạo bản ghi mới trong " + page.title + ".");
+          }
         });
       }
     });
   }
 
   function renderQuotesOrders() {
-    var orders = [
-      { id: "BG-2612-01", name: "Nguyễn Minh Anh", employeeId: "NV0102", customer: "Công ty Hoàng Long", type: "Báo giá", value: "245.000.000 đ · 16/12/2026", status: "pending" },
-      { id: "BG-2612-02", name: "Trần Quốc Bảo", employeeId: "NV0118", customer: "Tập đoàn An Phát", type: "Chiết khấu", value: "Giảm 12% · 14/12/2026", status: "pending" },
-      { id: "BG-2612-03", name: "Lê Thu Hương", employeeId: "NV0145", customer: "Thiết bị Minh Châu", type: "Hợp đồng", value: "580.000.000 đ · 12/12/2026", status: "approved" },
-      { id: "BG-2612-04", name: "Phạm Đức Long", employeeId: "NV0131", customer: "Vận tải Sao Việt", type: "Công nợ", value: "Gia hạn 15 ngày · 10/12/2026", status: "approved" }
-    ];
+    var orders = defaultQuoteOrders();
     var statusLabels = { pending: "Chờ duyệt", approved: "Đã duyệt", rejected: "Từ chối" };
     var defaultOrders = cloneDemoData(orders);
-    orders = loadDemoData("C04", orders, function (value) {
-      return Array.isArray(value) && value.every(function (order) {
-        return order && typeof order.id === "string" && typeof order.name === "string" &&
-          typeof order.employeeId === "string" && typeof order.customer === "string" &&
-          typeof order.type === "string" && typeof order.value === "string" &&
-          Object.prototype.hasOwnProperty.call(statusLabels, order.status);
-      });
-    });
+    orders = loadDemoData("C04", orders, isQuoteOrderList);
     var currentUserName = "Nguyễn Minh Anh";
     var filter = "all";
     var content = document.getElementById("crm-content");
@@ -583,6 +746,7 @@
           order.status = actionButton.dataset.approvalAction;
           renderOrders();
           if (saveDemoData("C04", orders)) {
+            recordDashboardActivity((order.status === "approved" ? "Duyệt" : "Từ chối") + " báo giá " + order.id + " · " + order.customer);
             showToast((order.status === "approved" ? "Đã duyệt " : "Đã từ chối ") + order.id + ".");
           }
         }
@@ -601,7 +765,10 @@
           orderToEdit.type = formValues.type;
           orderToEdit.value = formValues.value;
           renderOrders();
-          if (saveDemoData("C04", orders)) showToast("Đã cập nhật " + orderToEdit.id + ".");
+          if (saveDemoData("C04", orders)) {
+            recordDashboardActivity("Cập nhật báo giá " + orderToEdit.id + " · " + orderToEdit.customer);
+            showToast("Đã cập nhật " + orderToEdit.id + ".");
+          }
         });
         return;
       }
@@ -612,7 +779,10 @@
         if (!resetConfirmed("Xóa báo giá " + orderToDelete.id + "?")) return;
         orders.splice(orders.indexOf(orderToDelete), 1);
         renderOrders();
-        if (saveDemoData("C04", orders)) showToast("Đã xóa " + orderToDelete.id + ".");
+        if (saveDemoData("C04", orders)) {
+          recordDashboardActivity("Xóa báo giá " + orderToDelete.id + " · " + orderToDelete.customer);
+          showToast("Đã xóa " + orderToDelete.id + ".");
+        }
         return;
       }
       if (event.target.closest("#approval-create")) {
@@ -649,7 +819,10 @@
           orders.unshift(newOrder);
           filter = "all";
           renderOrders();
-          if (saveDemoData("C04", orders)) showToast("Đã gửi " + newOrder.id + " để phê duyệt.");
+          if (saveDemoData("C04", orders)) {
+            recordDashboardActivity("Tạo báo giá " + newOrder.id + " · " + newOrder.customer);
+            showToast("Đã gửi " + newOrder.id + " để phê duyệt.");
+          }
         });
         return;
       }
@@ -665,14 +838,21 @@
         var roleCode = document.querySelector(".crm-role").value;
         if (roleCode !== "MGR" && roleCode !== "DIR") return;
         var approvedCount = 0;
+        var approvedOrders = [];
         orders.forEach(function (order) {
           if (order.status === "pending") {
             order.status = "approved";
             approvedCount += 1;
+            approvedOrders.push(order);
           }
         });
         renderOrders();
-        if (approvedCount && saveDemoData("C04", orders)) showToast("Đã duyệt " + approvedCount + " báo giá.");
+        if (approvedCount && saveDemoData("C04", orders)) {
+          approvedOrders.forEach(function (order) {
+            recordDashboardActivity("Duyệt báo giá " + order.id + " · " + order.customer);
+          });
+          showToast("Đã duyệt " + approvedCount + " báo giá.");
+        }
       }
     });
     document.getElementById("approval-search").addEventListener("input", renderOrders);
@@ -1019,21 +1199,194 @@
   }
 
   function renderDashboard() {
-    var activities = [
-      ["Nguyễn Minh Anh", "đã cập nhật cơ hội Mở rộng hệ thống ERP", "5 phút trước"],
-      ["Trần Quốc Bảo", "đã gửi báo giá cho Tập đoàn An Phát", "32 phút trước"],
-      ["Lê Thu Hương", "đã ghi nhận cuộc gọi với Thiết bị Minh Châu", "1 giờ trước"],
-      ["Phạm Đức Long", "đã chuyển lead VinaTech thành cơ hội", "2 giờ trước"]
-    ];
-    var activityHtml = activities.map(function (item) {
-      return '<div class="crm-report-item"><div><strong>' + esc(item[0]) + "</strong><small>" + esc(item[1]) + '</small></div><small>' + esc(item[2]) + "</small></div>";
-    }).join("");
+    var leadPage = pages.C01;
+    ["C01", "C02", "C03", "C05"].forEach(function (code) { prepareListPage(pages[code]); });
     document.getElementById("crm-content").innerHTML =
       '<section class="crm-heading"><div><h1>Xin chào, Minh Anh <span class="crm-code">C00-02</span></h1><p>Tổng quan hoạt động kinh doanh và các việc cần ưu tiên hôm nay.</p></div><button class="crm-btn primary" id="dashboard-create-lead">+ Tạo lead</button></section>' +
-      '<section class="crm-kpis"><article class="crm-kpi"><span>Doanh số tháng</span><strong>1,64 tỷ</strong><small>82% chỉ tiêu · ↑ 12%</small></article><article class="crm-kpi"><span>Cơ hội đang mở</span><strong>42</strong><small>8 cơ hội cần theo dõi</small></article><article class="crm-kpi"><span>Lead mới tuần này</span><strong>26</strong><small>9 lead chưa liên hệ</small></article><article class="crm-kpi"><span>Việc cần xử lý</span><strong>7</strong><small>2 báo giá chờ phê duyệt</small></article></section>' +
-      '<div class="crm-reports"><section class="crm-report-card"><h3>Pipeline theo giai đoạn</h3><div class="crm-funnel"><div><div class="crm-funnel-row"><span>Khám phá</span><strong>14 · 2,1 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:82%"></div></div></div><div><div class="crm-funnel-row"><span>Đề xuất</span><strong>12 · 2,8 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:67%"></div></div></div><div><div class="crm-funnel-row"><span>Đàm phán</span><strong>9 · 2,4 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:49%"></div></div></div><div><div class="crm-funnel-row"><span>Chốt thành công</span><strong>7 · 1,3 tỷ</strong></div><div class="crm-funnel-track"><div class="crm-funnel-fill" style="width:35%"></div></div></div></div><div class="crm-section-title"><span>Phân tích nhanh theo giá trị cơ hội</span><a href="c03-pipeline.html">Mở pipeline →</a></div></section><section class="crm-report-card"><h3>Hoạt động gần đây</h3><div class="crm-report-list">' + activityHtml + '</div></section><section class="crm-report-card"><h3>Việc cần ưu tiên</h3><div class="crm-report-list"><div class="crm-report-item"><div><strong>Phê duyệt 2 báo giá</strong><small>Đang chờ xử lý trong nhóm</small></div><a href="c04-orders.html">Xem</a></div><div class="crm-report-item"><div><strong>Liên hệ 9 lead mới</strong><small>Chưa có hoạt động chăm sóc</small></div><a href="c01-leads.html">Xem</a></div><div class="crm-report-item"><div><strong>Phản hồi 3 ticket</strong><small>Sắp đến hạn SLA</small></div><a href="c05-support.html">Xem</a></div></div></section><section class="crm-report-card"><h3>Lối tắt</h3><div class="crm-report-list"><div class="crm-report-item"><strong>Quản lý khách hàng</strong><a href="c02-customers.html">Mở danh sách →</a></div><div class="crm-report-item"><strong>Chiến dịch Marketing</strong><a href="c06-marketing.html">Theo dõi →</a></div><div class="crm-report-item"><strong>Báo cáo doanh số</strong><a href="c07-reports.html">Xem báo cáo →</a></div></div></section></div>';
-    var leadPage = pages.C01;
-    prepareListPage(leadPage);
+      '<section class="crm-kpis crm-dashboard-kpis">' +
+      '<article class="crm-kpi"><span>Giá trị báo giá đã duyệt</span><strong id="dashboard-kpi-approved-value">0 đ</strong><small id="dashboard-kpi-approved-period"></small></article>' +
+      '<article class="crm-kpi"><span>Cơ hội đang mở</span><strong id="dashboard-kpi-opportunities">0</strong><small id="dashboard-kpi-opportunities-note"></small></article>' +
+      '<article class="crm-kpi"><span>Lead mới</span><strong id="dashboard-kpi-leads">0</strong><small id="dashboard-kpi-leads-note"></small></article>' +
+      '<article class="crm-kpi"><span>Việc cần xử lý</span><strong id="dashboard-kpi-tasks">0</strong><small id="dashboard-kpi-tasks-note"></small></article></section>' +
+      '<div class="crm-reports">' +
+      '<a class="crm-report-card crm-dashboard-pipeline-link" href="c03-pipeline.html"><h3>Pipeline theo giai đoạn</h3><div class="crm-funnel" id="dashboard-pipeline"></div><div class="crm-section-title"><span>Giá trị được tính từ C03</span><span class="crm-dashboard-pipeline-cta">Mở Pipeline →</span></div></a>' +
+      '<section class="crm-report-card"><h3>Hoạt động gần đây</h3><div class="crm-report-list" id="dashboard-activities"></div></section>' +
+      '<section class="crm-report-card"><h3>Việc cần ưu tiên</h3><div class="crm-report-list" id="dashboard-priorities"></div></section>' +
+      '<section class="crm-report-card"><h3>Lối tắt</h3><div class="crm-dashboard-shortcuts">' +
+      '<a class="crm-btn" href="c01-leads.html?create=1">+ Tạo Lead</a><a class="crm-btn" href="c02-customers.html?create=1">+ Tạo khách hàng</a>' +
+      '<a class="crm-btn" href="c03-pipeline.html?create=1">+ Tạo cơ hội</a><a class="crm-btn" href="c04-orders.html?create=1">+ Tạo báo giá</a></div>' +
+      '<div class="crm-section-title"><span>Quản lý các khu vực khác</span></div><div class="crm-report-list">' +
+      '<div class="crm-report-item"><strong>Chiến dịch Marketing</strong><a href="c06-marketing.html">Theo dõi →</a></div>' +
+      '<div class="crm-report-item"><strong>Báo cáo doanh số</strong><a href="c07-reports.html">Xem báo cáo →</a></div></div></section></div>';
+
+    function records(code, key) {
+      return pages[code].rows.filter(function (row) {
+        return row && typeof row === "object" && !Array.isArray(row) &&
+          typeof row[key] === "string" && row[key].trim() !== "";
+      });
+    }
+
+    function renderDashboardData() {
+      var leads = records("C01", "lead").filter(function (row) { return typeof row.status === "string"; });
+      var customers = records("C02", "account");
+      var opportunities = records("C03", "opportunity").filter(function (row) { return typeof row.stage === "string"; });
+      var tickets = records("C05", "ticket").filter(function (row) { return typeof row.status === "string"; });
+      var orders = loadDemoData("C04", defaultQuoteOrders(), isQuoteOrderList);
+      var newLeads = leads.filter(function (row) { return row.status === "Mới"; });
+      var openOpportunities = opportunities.filter(function (row) {
+        return row.stage !== "Thắng" && row.stage !== "Thua";
+      });
+      var pendingQuotes = orders.filter(function (order) { return order.status === "pending"; });
+      var openTickets = tickets.filter(function (row) { return row.status !== "Đã giải quyết"; });
+      var customersToCare = customers.filter(function (row) { return row.status === "Cần chăm sóc"; });
+      var now = new Date();
+      var approvedQuoteValue = orders.reduce(function (total, order) {
+        if (order.status !== "approved") return total;
+        var amount = parseApprovedQuoteAmount(order.value, now.getMonth(), now.getFullYear());
+        return total + (amount === null ? 0 : amount);
+      }, 0);
+      var totalTasks = newLeads.length + customersToCare.length + pendingQuotes.length + openTickets.length;
+      var pipelineOpportunities = opportunities.filter(function (row) { return row.stage.trim() !== ""; });
+      var pipelineStages = pages.C03.filters.filter(function (filter) { return filter[0] !== "all"; }).map(function (filter) { return filter[0]; });
+      if (pipelineOpportunities.some(function (row) { return row.stage === "Thua"; }) && pipelineStages.indexOf("Thua") === -1) {
+        pipelineStages.push("Thua");
+      }
+      pipelineOpportunities.forEach(function (row) {
+        if (row.stage && pipelineStages.indexOf(row.stage) === -1) pipelineStages.push(row.stage);
+      });
+      var stageTotals = pipelineStages.map(function (stage) {
+        var stageRows = pipelineOpportunities.filter(function (row) { return row.stage === stage; });
+        var amount = stageRows.reduce(function (total, row) {
+          var parsed = parsePipelineValue(row.value);
+          return total + (parsed === null ? 0 : parsed);
+        }, 0);
+        return { stage: stage, count: stageRows.length, amount: amount };
+      });
+      var pipelineOpportunityCount = pipelineOpportunities.length;
+      var priorityTasks = [];
+      var priorityScores = { "cao": 3, "trung bình": 2, "thấp": 1 };
+      function addPriorityTask(task) {
+        var priority = typeof task.priority === "string" ? task.priority.trim().toLocaleLowerCase("vi") : "";
+        task.priorityScore = priorityScores[priority] || 0;
+        task.position = priorityTasks.length;
+        priorityTasks.push(task);
+      }
+      function displayValue(value, fallback) {
+        return typeof value === "string" && value.trim() ? value.trim() : fallback;
+      }
+      newLeads.forEach(function (row) {
+        addPriorityTask({
+          title: "Liên hệ Lead",
+          object: displayValue(row.lead, "Lead chưa có tên"),
+          module: "C01 · Lead",
+          status: "Mới",
+          href: "c01-leads.html"
+        });
+      });
+      customersToCare.forEach(function (row) {
+        addPriorityTask({
+          title: "Chăm sóc khách hàng",
+          object: displayValue(row.account, "Khách hàng chưa có tên"),
+          module: "C02 · Khách hàng",
+          status: "Cần chăm sóc",
+          href: "c02-customers.html"
+        });
+      });
+      openOpportunities.forEach(function (row) {
+        if (!row.stage.trim()) return;
+        addPriorityTask({
+          title: "Theo dõi cơ hội",
+          object: displayValue(row.opportunity, "Cơ hội chưa có tên"),
+          module: "C03 · Cơ hội",
+          status: row.stage.trim(),
+          href: "c03-pipeline.html"
+        });
+      });
+      pendingQuotes.forEach(function (order) {
+        addPriorityTask({
+          title: "Xem xét báo giá",
+          object: displayValue(order.id, "Báo giá") + " · " + displayValue(order.customer, "Chưa có khách hàng"),
+          module: "C04 · Báo giá",
+          status: "Chờ duyệt",
+          href: "c04-orders.html"
+        });
+      });
+      openTickets.forEach(function (row) {
+        var ticketObject = [row.ticket, row.subject, row.account].filter(function (value) {
+          return typeof value === "string" && value.trim();
+        }).join(" · ");
+        addPriorityTask({
+          title: "Xử lý ticket",
+          object: displayValue(ticketObject, "Ticket chưa có thông tin"),
+          module: "C05 · Ticket",
+          status: row.status,
+          priority: row.priority,
+          href: "c05-support.html"
+        });
+      });
+      priorityTasks.sort(function (a, b) {
+        return b.priorityScore - a.priorityScore || a.position - b.position;
+      });
+      var activities = loadDashboardActivities() || [];
+
+      document.getElementById("dashboard-kpi-approved-value").textContent = formatDashboardCurrency(approvedQuoteValue);
+      document.getElementById("dashboard-kpi-approved-period").textContent =
+        "Trong tháng " + String(now.getMonth() + 1).padStart(2, "0") + "/" + now.getFullYear();
+      document.getElementById("dashboard-kpi-opportunities").textContent = formatDemoCount(openOpportunities.length);
+      document.getElementById("dashboard-kpi-opportunities-note").textContent =
+        formatDemoCount(opportunities.length) + " cơ hội trong Pipeline";
+      document.getElementById("dashboard-kpi-leads").textContent = formatDemoCount(newLeads.length);
+      document.getElementById("dashboard-kpi-leads-note").textContent = formatDemoCount(leads.length) + " Lead trong danh sách";
+      document.getElementById("dashboard-kpi-tasks").textContent = formatDemoCount(totalTasks);
+      document.getElementById("dashboard-kpi-tasks-note").textContent =
+        "Lead " + formatDemoCount(newLeads.length) +
+        " · Khách hàng " + formatDemoCount(customersToCare.length) +
+        " · Báo giá " + formatDemoCount(pendingQuotes.length) +
+        " · Ticket " + formatDemoCount(openTickets.length);
+
+      document.getElementById("dashboard-pipeline").innerHTML = pipelineOpportunityCount
+        ? stageTotals.map(function (item) {
+          var progress = item.count / pipelineOpportunityCount * 100;
+          return '<div><div class="crm-funnel-row"><strong>' + esc(item.stage) + '</strong><span>' +
+            formatDemoCount(item.count) + " cơ hội · " + esc(formatPipelineValue(item.amount)) +
+            '</span></div><div class="crm-funnel-track" role="progressbar" aria-label="' + esc(item.stage) +
+            '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(progress) +
+            '"><div class="crm-funnel-fill" style="width:' + Math.max(0, Math.min(100, progress)) + '%"></div></div></div>';
+        }).join("")
+        : '<div class="crm-empty">Chưa có dữ liệu cơ hội trong C03.</div>';
+
+      document.getElementById("dashboard-activities").innerHTML = activities.length
+        ? activities.slice(0, 8).map(function (activity) {
+          var module = dashboardActivityModule(activity.message);
+          var content = '<div><strong>' + esc(activity.actor) + '</strong><small>' +
+            esc(activity.message) + '</small><small>' +
+            esc(module ? module.code + " · " + module.label : "Module chưa xác định") +
+            '</small></div><time class="crm-dashboard-activity-time" datetime="' +
+            esc(activity.timestamp) + '">' + esc(formatActivityTime(activity.timestamp)) + "</time>";
+          return module
+            ? '<a class="crm-report-item crm-dashboard-activity-link" href="' + module.href + '">' + content + "</a>"
+            : '<div class="crm-report-item">' + content + "</div>";
+        }).join("")
+        : '<div class="crm-empty">Chưa có hoạt động được ghi nhận.</div>';
+
+      var visiblePriorityTasks = priorityTasks.slice(0, 8);
+      document.getElementById("dashboard-priorities").innerHTML = priorityTasks.length
+        ? '<div class="crm-dashboard-priority-summary">Hiển thị ' + formatDemoCount(visiblePriorityTasks.length) +
+          " / " + formatDemoCount(priorityTasks.length) + " công việc</div>" +
+          visiblePriorityTasks.map(function (task) {
+            var priorityNote = task.priority
+              ? '<small>Ưu tiên: ' + esc(task.priority) + '</small>'
+              : "";
+            return '<a class="crm-report-item crm-dashboard-priority-link" href="' + task.href +
+              '"><div class="crm-dashboard-priority-copy"><strong>' + esc(task.title) + '</strong><small>' +
+              esc(task.object) + " · " + esc(task.module) + '</small>' + priorityNote +
+              '</div><span class="crm-status ' + statusClass(task.status) + '">' +
+              esc(task.status) + "</span></a>";
+          }).join("")
+        : '<div class="crm-empty">Hiện không có công việc cần ưu tiên.</div>';
+    }
+
+    renderDashboardData();
     document.getElementById("dashboard-create-lead").addEventListener("click", function () {
       var newLead = {};
       leadPage.columns.forEach(function (column) { newLead[column[0]] = ""; });
@@ -1043,7 +1396,11 @@
           newLead[key] = typeof leadPage.defaultRows[0][key] === "number" ? Number(values[key]) || 0 : values[key];
         });
         leadPage.rows.unshift(newLead);
-        if (saveDemoData("rows:C01", leadPage.rows)) showToast("Đã tạo lead " + newLead.lead + ".");
+        if (saveDemoData("rows:C01", leadPage.rows)) {
+          recordPageActivity(leadPage, "Tạo", newLead);
+          renderDashboardData();
+          showToast("Đã tạo lead " + newLead.lead + ".");
+        }
       });
     });
   }
@@ -1103,6 +1460,13 @@
     else if (pageCode === "C04") renderQuotesOrders();
     else if (pageCode === "C10") renderAccessControl();
     else renderReports();
+    if (new URLSearchParams(window.location.search).get("create") === "1") {
+      var createButton = document.getElementById(pageCode === "C04" ? "approval-create" : pageCode === "C00" ? "dashboard-create-lead" : "crm-create");
+      if (createButton) {
+        createButton.click();
+        window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+      }
+    }
   }
 
   init();
